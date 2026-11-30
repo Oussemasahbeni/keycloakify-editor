@@ -119,23 +119,7 @@ export function TemplateContent(props: TemplateContentProps) {
                     </div>
                 </div>
 
-                <CardTitle>
-                    {displayRequiredFields ? (
-                        <div className="flex items-center justify-between gap-2">
-                            <div>{titleNode}</div>
-                            <div>
-                                <span className="text-sm">
-                                    <span className="text-destructive" aria-hidden="true">
-                                        *
-                                    </span>
-                                    {msg("requiredFields")}
-                                </span>
-                            </div>
-                        </div>
-                    ) : (
-                        titleNode
-                    )}
-                </CardTitle>
+                <CardTitle>{titleNode}</CardTitle>
             </CardHeader>
 
             <CardContent>
@@ -159,6 +143,14 @@ export function TemplateContent(props: TemplateContentProps) {
                         )}
 
                     {socialProvidersNode}
+                    {displayRequiredFields && (
+                        <p className="text-end text-sm text-muted-foreground">
+                            <span className="text-destructive" aria-hidden="true">
+                                *
+                            </span>{" "}
+                            {msg("requiredFields")}
+                        </p>
+                    )}
                     {children}
 
                     {auth !== undefined && auth.showTryAnotherWayLink && (

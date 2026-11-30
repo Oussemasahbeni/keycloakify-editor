@@ -20,7 +20,9 @@ export function Page() {
             }
             displayMessage={kcContext.messagesPerField.exists("global")}
             displayRequiredFields
-            socialProvidersNode={kcContext.social !== undefined && <SocialProviders />}
+            socialProvidersNode={
+                kcContext.social !== undefined && <SocialProviders label="identity-provider-register-label" />
+            }
         >
             <Form />
         </Template>

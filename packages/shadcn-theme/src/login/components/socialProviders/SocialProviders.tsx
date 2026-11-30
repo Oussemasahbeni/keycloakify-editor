@@ -13,7 +13,14 @@ import useProviderLogos from "./useProviderLogos";
 
 const LAST_PROVIDER_KEY = "lastSocialProvider";
 
-export function SocialProviders() {
+type SocialProvidersProps = {
+    /** Divider label shown below the provider buttons. */
+    label?: "identity-provider-login-label" | "identity-provider-register-label";
+};
+
+export function SocialProviders(props: SocialProvidersProps) {
+    const { label = "identity-provider-login-label" } = props;
+
     const { kcContext } = useKcContext();
 
     assert("social" in kcContext && kcContext.social !== undefined);
@@ -87,7 +94,7 @@ export function SocialProviders() {
             </ul>
             <div className="flex items-center py-4 text-sm">
                 <div className="mt-px flex-auto border-t"></div>
-                <div className="mx-2 text-muted-foreground">{msg("identity-provider-login-label")}</div>
+                <div className="mx-2 text-muted-foreground">{msg(label)}</div>
                 <div className="mt-px flex-auto border-t"></div>
             </div>
         </div>
