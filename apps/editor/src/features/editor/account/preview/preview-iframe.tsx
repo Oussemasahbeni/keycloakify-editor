@@ -17,10 +17,10 @@ import { useObjectUrl } from "#/hooks/use-object-url";
 import { cn } from "#/lib/utils";
 import { useOidc } from "#/oidc.ts";
 
-const PREVIEW_PATH = "/preview/account/";
+const PREVIEW_PATH = "/preview/account-theme/";
 
 /**
- * Hosts the account console preview (`/preview/account`, same origin). The frame
+ * Hosts the account console preview (`/preview/account-theme`, same origin). The frame
  * logs itself in against the same realm and client as the editor; this side only
  * tells it which ones, and pushes branding whenever the config changes.
  */
@@ -92,7 +92,7 @@ export function AccountPreviewIframe() {
                         </Button>
                     </div>
                 )}
-                {/* oxlint-disable-next-line react/iframe-missing-sandbox -- same-origin first-party /preview/account route; the frame must navigate to Keycloak and back to log in, which a sandbox would break */}
+                {/* oxlint-disable-next-line react/iframe-missing-sandbox -- same-origin first-party /preview/account-theme route; the frame must navigate to Keycloak and back to log in, which a sandbox would break */}
                 <iframe
                     key={frameKey}
                     ref={iframeRef}

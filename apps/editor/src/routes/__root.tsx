@@ -68,8 +68,8 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-    // `/preview/login` and `/preview/account` are isolated documents: they theme
-    // themselves through the theme's own ThemeProvider and take their scheme
+    // `/preview/login-theme` and `/preview/account-theme` are isolated documents: they theme
+    // themselves through the theme's own color scheme API and take their scheme
     // from the editor. The editor-chrome ThemeProvider below (storageKey "theme")
     // must NOT wrap them — being the outermost provider its blocking ScriptOnce +
     // mount effect stamp `.dark` from the editor's chrome scheme and win,

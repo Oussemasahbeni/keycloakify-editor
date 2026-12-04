@@ -5,8 +5,8 @@ import { useEffect, useEffectEvent, useState } from "react";
 import type { PreviewColorScheme } from "#/features/editor/shared/model/preview-color-scheme.ts";
 
 /**
- * Transport between the editor page and the `/preview/account` iframe it embeds
- * (`routes/preview.account.$.tsx`) — the account counterpart of
+ * Transport between the editor page and the `/preview/account-theme` iframe it embeds
+ * (`routes/preview.account-theme.$.tsx`) — the account counterpart of
  * `login/hooks/use-preview-channel.ts`.
  *
  * Both ends are this app, so a message is trusted once `event.origin` is ours and

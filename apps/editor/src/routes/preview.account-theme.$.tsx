@@ -26,7 +26,7 @@ import { applyPreviewColorScheme } from "#/features/editor/shared/model/preview-
  * existing session, instead of the silent-iframe flow oidc-spa refuses for
  * framed apps. The splat swallows the console's own routes and the login callback.
  */
-export const Route = createFileRoute("/preview/account/$")({
+export const Route = createFileRoute("/preview/account-theme/$")({
     ssr: false,
     component: AccountPreviewDocument,
     pendingComponent: () => <Loading />,
@@ -85,7 +85,7 @@ function AccountPreviewApp({
             serverBaseUrl: config.serverBaseUrl,
             realm: config.realm,
             clientId: "account-console",
-            consolePath: "/preview/account/",
+            consolePath: "/preview/account-theme/",
             locale: config.locale,
             properties: config.properties,
         }),

@@ -7,69 +7,120 @@
  * early-color-scheme.js is a special file that will be imported in the head automatically by Keycloakify.
  * Note that this file is not loaded in Storybook or when using the Vite DEV server.
  * To test it you can use `NO_DEV_SERVER=true npx keycloakify start-keycloak` (NO_DEV_SERVER is only relevant for Account SPA and Admin themes)
- *
- * Runs in <head> before the account console bundle loads so the first paint already
- * uses the right color scheme (no white flash in dark mode). It mirrors the login
- * theme's `public/early-color-scheme.js`: the `dark` class and the `isDarkMode`
- * localStorage key are what `ThemeProvider` reads once React mounts, so the two
- * must stay in sync.
  */
 
+// Copy of src/lib/colorScheme.ts without types or exports, identical to
+// public/keycloak-theme/login/early-color-scheme.js. Keep all three manually in sync.
+//
+// Runs in <head>, after `kcContext` is defined and before the account console bundle,
+// so the first paint already uses the right color scheme. It creates
+// `window.colorSchemeApi`; React (`ColorSchemeProvider`) then reuses that instance.
+
 {
-    const isDark = (() => {
-        admin_policy: {
-            // Admin Console -> Realm Settings -> Themes -> Dark Mode = off
-            if (typeof kcContext === "undefined" || kcContext.darkMode !== false) {
-                break admin_policy;
-            }
+    /** URL parameter, localStorage key (user's choice) and sessionStorage key (URL override for this tab). */
+    const COLOR_SCHEME_KEY = "color-scheme";
 
-            return false;
+    function getAndMaybeInitColorSchemeApi(params) {
+        if (window.colorSchemeApi !== undefined) {
+            return window.colorSchemeApi;
         }
 
-        query_param: {
-            const value = new URLSearchParams(location.search).get("dark");
+        const { kcContext } = params;
 
-            switch (value) {
-                case "true":
-                    return true;
-                case "false":
-                    return false;
-                default:
-                    break query_param;
-            }
-        }
+        let colorScheme = readInitialColorScheme({ kcContext });
 
-        local_storage: {
-            const value = localStorage.getItem("isDarkMode");
+        const listeners = new Set();
 
-            if (value === null) {
-                break local_storage;
-            }
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-            switch (value) {
-                case "dark":
-                    return true;
-                case "light":
-                    return false;
-                default:
-                    break local_storage;
-            }
-        }
+        const apply = () => {
+            const isDark = colorScheme === "system" ? mediaQuery.matches : colorScheme === "dark";
 
-        return matchMedia("(prefers-color-scheme: dark)").matches;
-    })();
+            const root = document.documentElement;
+            root.style.colorScheme = isDark ? "dark" : "light";
+            root.classList.toggle("dark", isDark);
+            root.classList.toggle("light", !isDark);
+        };
 
-    {
-        const element = document.createElement("style");
+        apply();
 
-        element.textContent = `:root { color-scheme: ${isDark ? "dark" : "light"}; }`;
+        // "system" follows the OS live. The chosen scheme doesn't change, only how it
+        // resolves, so listeners aren't notified.
+        mediaQuery.addEventListener("change", () => {
+            if (colorScheme === "system") apply();
+        });
 
-        document.head.appendChild(element);
+        const colorSchemeApi = {
+            getColorScheme: () => colorScheme,
+            setColorScheme: next => {
+                colorScheme = next;
+                localStorage.setItem(COLOR_SCHEME_KEY, next);
+                // The user picked explicitly: drop any URL override saved for this tab.
+                sessionStorage.removeItem(COLOR_SCHEME_KEY);
+                apply();
+                listeners.forEach(listener => listener());
+            },
+            subscribe: listener => {
+                listeners.add(listener);
+                return () => {
+                    listeners.delete(listener);
+                };
+            },
+        };
+
+        window.colorSchemeApi = colorSchemeApi;
+
+        return colorSchemeApi;
     }
 
-    if (isDark) {
-        document.documentElement.classList.add("dark");
+    function parseColorScheme(value) {
+        switch (value) {
+            case "light":
+            case "dark":
+            case "system":
+                return value;
+            default:
+                return undefined;
+        }
     }
 
-    document.documentElement.style.backgroundColor = isDark ? "#0A0A0A" : "#FFFFFF";
+    /** Precedence: realm policy → URL → URL override saved for this tab → user's choice → system. */
+    function readInitialColorScheme(params) {
+        const { kcContext } = params;
+
+        // Admin Console → Realm Settings → Themes → Dark Mode = off. Not saved anywhere:
+        // localStorage is shared by every realm on this Keycloak host.
+        if (kcContext.darkMode === false) {
+            return "light";
+        }
+
+        from_url: {
+            const url = new URL(window.location.href);
+            const value = parseColorScheme(url.searchParams.get(COLOR_SCHEME_KEY));
+
+            if (url.searchParams.has(COLOR_SCHEME_KEY)) {
+                url.searchParams.delete(COLOR_SCHEME_KEY);
+                window.history.replaceState(window.history.state, "", url.toString());
+            }
+
+            if (value === undefined) {
+                break from_url;
+            }
+
+            // Lasts for this tab (the rest of the login flow), not as the user's preference.
+            sessionStorage.setItem(COLOR_SCHEME_KEY, value);
+
+            return value;
+        }
+
+        return (
+            parseColorScheme(sessionStorage.getItem(COLOR_SCHEME_KEY)) ??
+            parseColorScheme(localStorage.getItem(COLOR_SCHEME_KEY)) ??
+            "system"
+        );
+    }
+
+    if (typeof kcContext !== "undefined") {
+        getAndMaybeInitColorSchemeApi({ kcContext });
+    }
 }

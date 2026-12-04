@@ -12,11 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as EditorRouteImport } from './routes/_editor'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EditorIndexRouteImport } from './routes/_editor.index'
-import { Route as EditorAccountRouteImport } from './routes/_editor.account'
-import { Route as EditorEmailRouteImport } from './routes/_editor.email'
-import { Route as EditorLoginRouteImport } from './routes/_editor.login'
-import { Route as PreviewLoginRouteImport } from './routes/preview.login'
-import { Route as PreviewAccountSplatRouteImport } from './routes/preview.account.$'
+import { Route as EditorAccountThemeRouteImport } from './routes/_editor.account-theme'
+import { Route as EditorEmailThemeRouteImport } from './routes/_editor.email-theme'
+import { Route as EditorLoginThemeRouteImport } from './routes/_editor.login-theme'
+import { Route as PreviewLoginThemeRouteImport } from './routes/preview.login-theme'
+import { Route as PreviewAccountThemeSplatRouteImport } from './routes/preview.account-theme.$'
 
 const EditorRoute = EditorRouteImport.update({
   id: '/_editor',
@@ -32,97 +32,98 @@ const EditorIndexRoute = EditorIndexRouteImport.update({
   path: '/',
   getParentRoute: () => EditorRoute,
 } as any)
-const EditorAccountRoute = EditorAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const EditorAccountThemeRoute = EditorAccountThemeRouteImport.update({
+  id: '/account-theme',
+  path: '/account-theme',
   getParentRoute: () => EditorRoute,
 } as any)
-const EditorEmailRoute = EditorEmailRouteImport.update({
-  id: '/email',
-  path: '/email',
+const EditorEmailThemeRoute = EditorEmailThemeRouteImport.update({
+  id: '/email-theme',
+  path: '/email-theme',
   getParentRoute: () => EditorRoute,
 } as any)
-const EditorLoginRoute = EditorLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const EditorLoginThemeRoute = EditorLoginThemeRouteImport.update({
+  id: '/login-theme',
+  path: '/login-theme',
   getParentRoute: () => EditorRoute,
 } as any)
-const PreviewLoginRoute = PreviewLoginRouteImport.update({
-  id: '/preview/login',
-  path: '/preview/login',
+const PreviewLoginThemeRoute = PreviewLoginThemeRouteImport.update({
+  id: '/preview/login-theme',
+  path: '/preview/login-theme',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PreviewAccountSplatRoute = PreviewAccountSplatRouteImport.update({
-  id: '/preview/account/$',
-  path: '/preview/account/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const PreviewAccountThemeSplatRoute =
+  PreviewAccountThemeSplatRouteImport.update({
+    id: '/preview/account-theme/$',
+    path: '/preview/account-theme/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof EditorIndexRoute
   '/dashboard': typeof DashboardRoute
-  '/account': typeof EditorAccountRoute
-  '/email': typeof EditorEmailRoute
-  '/login': typeof EditorLoginRoute
-  '/preview/login': typeof PreviewLoginRoute
-  '/preview/account/$': typeof PreviewAccountSplatRoute
+  '/account-theme': typeof EditorAccountThemeRoute
+  '/email-theme': typeof EditorEmailThemeRoute
+  '/login-theme': typeof EditorLoginThemeRoute
+  '/preview/login-theme': typeof PreviewLoginThemeRoute
+  '/preview/account-theme/$': typeof PreviewAccountThemeSplatRoute
 }
 export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
-  '/account': typeof EditorAccountRoute
-  '/email': typeof EditorEmailRoute
-  '/login': typeof EditorLoginRoute
-  '/preview/login': typeof PreviewLoginRoute
+  '/account-theme': typeof EditorAccountThemeRoute
+  '/email-theme': typeof EditorEmailThemeRoute
+  '/login-theme': typeof EditorLoginThemeRoute
+  '/preview/login-theme': typeof PreviewLoginThemeRoute
   '/': typeof EditorIndexRoute
-  '/preview/account/$': typeof PreviewAccountSplatRoute
+  '/preview/account-theme/$': typeof PreviewAccountThemeSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_editor': typeof EditorRouteWithChildren
   '/dashboard': typeof DashboardRoute
-  '/_editor/account': typeof EditorAccountRoute
-  '/_editor/email': typeof EditorEmailRoute
-  '/_editor/login': typeof EditorLoginRoute
-  '/preview/login': typeof PreviewLoginRoute
+  '/_editor/account-theme': typeof EditorAccountThemeRoute
+  '/_editor/email-theme': typeof EditorEmailThemeRoute
+  '/_editor/login-theme': typeof EditorLoginThemeRoute
+  '/preview/login-theme': typeof PreviewLoginThemeRoute
   '/_editor/': typeof EditorIndexRoute
-  '/preview/account/$': typeof PreviewAccountSplatRoute
+  '/preview/account-theme/$': typeof PreviewAccountThemeSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/dashboard'
-    | '/account'
-    | '/email'
-    | '/login'
-    | '/preview/login'
-    | '/preview/account/$'
+    | '/account-theme'
+    | '/email-theme'
+    | '/login-theme'
+    | '/preview/login-theme'
+    | '/preview/account-theme/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/dashboard'
-    | '/account'
-    | '/email'
-    | '/login'
-    | '/preview/login'
+    | '/account-theme'
+    | '/email-theme'
+    | '/login-theme'
+    | '/preview/login-theme'
     | '/'
-    | '/preview/account/$'
+    | '/preview/account-theme/$'
   id:
     | '__root__'
     | '/_editor'
     | '/dashboard'
-    | '/_editor/account'
-    | '/_editor/email'
-    | '/_editor/login'
-    | '/preview/login'
+    | '/_editor/account-theme'
+    | '/_editor/email-theme'
+    | '/_editor/login-theme'
+    | '/preview/login-theme'
     | '/_editor/'
-    | '/preview/account/$'
+    | '/preview/account-theme/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   EditorRoute: typeof EditorRouteWithChildren
   DashboardRoute: typeof DashboardRoute
-  PreviewLoginRoute: typeof PreviewLoginRoute
-  PreviewAccountSplatRoute: typeof PreviewAccountSplatRoute
+  PreviewLoginThemeRoute: typeof PreviewLoginThemeRoute
+  PreviewAccountThemeSplatRoute: typeof PreviewAccountThemeSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -148,55 +149,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EditorIndexRouteImport
       parentRoute: typeof EditorRoute
     }
-    '/_editor/account': {
-      id: '/_editor/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof EditorAccountRouteImport
+    '/_editor/account-theme': {
+      id: '/_editor/account-theme'
+      path: '/account-theme'
+      fullPath: '/account-theme'
+      preLoaderRoute: typeof EditorAccountThemeRouteImport
       parentRoute: typeof EditorRoute
     }
-    '/_editor/email': {
-      id: '/_editor/email'
-      path: '/email'
-      fullPath: '/email'
-      preLoaderRoute: typeof EditorEmailRouteImport
+    '/_editor/email-theme': {
+      id: '/_editor/email-theme'
+      path: '/email-theme'
+      fullPath: '/email-theme'
+      preLoaderRoute: typeof EditorEmailThemeRouteImport
       parentRoute: typeof EditorRoute
     }
-    '/_editor/login': {
-      id: '/_editor/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof EditorLoginRouteImport
+    '/_editor/login-theme': {
+      id: '/_editor/login-theme'
+      path: '/login-theme'
+      fullPath: '/login-theme'
+      preLoaderRoute: typeof EditorLoginThemeRouteImport
       parentRoute: typeof EditorRoute
     }
-    '/preview/login': {
-      id: '/preview/login'
-      path: '/preview/login'
-      fullPath: '/preview/login'
-      preLoaderRoute: typeof PreviewLoginRouteImport
+    '/preview/login-theme': {
+      id: '/preview/login-theme'
+      path: '/preview/login-theme'
+      fullPath: '/preview/login-theme'
+      preLoaderRoute: typeof PreviewLoginThemeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/preview/account/$': {
-      id: '/preview/account/$'
-      path: '/preview/account/$'
-      fullPath: '/preview/account/$'
-      preLoaderRoute: typeof PreviewAccountSplatRouteImport
+    '/preview/account-theme/$': {
+      id: '/preview/account-theme/$'
+      path: '/preview/account-theme/$'
+      fullPath: '/preview/account-theme/$'
+      preLoaderRoute: typeof PreviewAccountThemeSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 interface EditorRouteChildren {
-  EditorAccountRoute: typeof EditorAccountRoute
-  EditorEmailRoute: typeof EditorEmailRoute
-  EditorLoginRoute: typeof EditorLoginRoute
+  EditorAccountThemeRoute: typeof EditorAccountThemeRoute
+  EditorEmailThemeRoute: typeof EditorEmailThemeRoute
+  EditorLoginThemeRoute: typeof EditorLoginThemeRoute
   EditorIndexRoute: typeof EditorIndexRoute
 }
 
 const EditorRouteChildren: EditorRouteChildren = {
-  EditorAccountRoute: EditorAccountRoute,
-  EditorEmailRoute: EditorEmailRoute,
-  EditorLoginRoute: EditorLoginRoute,
+  EditorAccountThemeRoute: EditorAccountThemeRoute,
+  EditorEmailThemeRoute: EditorEmailThemeRoute,
+  EditorLoginThemeRoute: EditorLoginThemeRoute,
   EditorIndexRoute: EditorIndexRoute,
 }
 
@@ -206,8 +207,8 @@ const EditorRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   EditorRoute: EditorRouteWithChildren,
   DashboardRoute: DashboardRoute,
-  PreviewLoginRoute: PreviewLoginRoute,
-  PreviewAccountSplatRoute: PreviewAccountSplatRoute,
+  PreviewLoginThemeRoute: PreviewLoginThemeRoute,
+  PreviewAccountThemeSplatRoute: PreviewAccountThemeSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

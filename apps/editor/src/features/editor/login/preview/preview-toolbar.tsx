@@ -76,7 +76,7 @@ function PreviewInNewTab() {
                     <Button
                         variant="outline"
                         size="icon"
-                        onClick={() => window.open("/preview/login", "_blank", "noopener")}
+                        onClick={() => window.open("/preview/login-theme", "_blank", "noopener")}
                     >
                         <ExternalLink />
                     </Button>

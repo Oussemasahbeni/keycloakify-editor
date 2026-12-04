@@ -53,7 +53,7 @@ function ThemeUnavailable(props: { title: string; description: string }) {
         <div className="flex h-svh flex-col items-center justify-center gap-4 p-6 text-center">
             <h1 className="text-lg font-medium">{title}</h1>
             <p className="max-w-md text-sm text-muted-foreground">{description}</p>
-            <Link to="/login" className={buttonVariants({ variant: "outline" })}>
+            <Link to="/login-theme" className={buttonVariants({ variant: "outline" })}>
                 Start a new theme
             </Link>
         </div>

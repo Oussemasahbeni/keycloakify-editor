@@ -15,9 +15,8 @@ import { useEffect, useReducer } from "react";
 
 import "../index.css";
 
-import { ThemeProvider } from "#/components/ThemeProvider";
+import { ColorSchemeProvider } from "#/components/ColorSchemeProvider";
 import { Toaster } from "#/components/ui/toast";
-import { getTheme } from "#/lib/getColorScheme";
 import { useApplyThemePresetFromProperties } from "#/login/theme/applyThemePreset.ts";
 
 import { KeycloakProvider } from "../../shared/keycloak-ui-shared";
@@ -63,7 +62,7 @@ export default function AccountPreviewUi() {
     }
 
     return (
-        <ThemeProvider defaultTheme={getTheme(kcContext.darkMode)}>
+        <ColorSchemeProvider kcContext={kcContext}>
             <QueryClientProvider client={queryClient}>
                 <KeycloakProvider environment={environment} keycloak={getPreviewKeycloak()}>
                     <Root />
@@ -71,6 +70,6 @@ export default function AccountPreviewUi() {
                     <Toaster />
                 </KeycloakProvider>
             </QueryClientProvider>
-        </ThemeProvider>
+        </ColorSchemeProvider>
     );
 }

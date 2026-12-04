@@ -3,7 +3,7 @@
  *
  * Unlike the upstream version, this does NOT load PatternFly at all: every page is
  * owned and written with shadcn/ui, and the console shares the login theme's Tailwind
- * entry (`login/index.css`), its `ThemeProvider` (`.dark` class) and its
+ * entry (`login/index.css`), its color scheme (`ColorSchemeProvider`, `.dark` class) and its
  * `SHADCN_THEME_*` presets.
  */
 
@@ -12,9 +12,8 @@ import { useEffect, useReducer } from "react";
 
 import "./index.css";
 
-import { ThemeProvider } from "#/components/ThemeProvider";
+import { ColorSchemeProvider } from "#/components/ColorSchemeProvider";
 import { Toaster } from "#/components/ui/toast";
-import { getTheme } from "#/lib/getColorScheme";
 import { useApplyThemePresetFromProperties } from "#/login/theme/applyThemePreset.ts";
 
 import { KeycloakProvider } from "../shared/keycloak-ui-shared";
@@ -65,7 +64,7 @@ export default function KcAccountUi() {
     }
 
     return (
-        <ThemeProvider defaultTheme={getTheme(kcContext.darkMode)}>
+        <ColorSchemeProvider kcContext={kcContext}>
             <QueryClientProvider client={queryClient}>
                 <KeycloakProvider environment={environment}>
                     <Root />
@@ -73,6 +72,6 @@ export default function KcAccountUi() {
                     <Toaster />
                 </KeycloakProvider>
             </QueryClientProvider>
-        </ThemeProvider>
+        </ColorSchemeProvider>
     );
 }

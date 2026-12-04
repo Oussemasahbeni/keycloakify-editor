@@ -17,8 +17,11 @@ export function resolvePreviewColorScheme(theme: "light" | "dark" | "system"): P
 /** Set on the editor's `<html>` so a preview frame can read the scheme before its first paint. */
 export const PREVIEW_SCHEME_ATTRIBUTE = "data-preview-scheme";
 
-/** The key the theme's own `ThemeProvider` reads on every (re)mount. */
-const THEME_STORAGE_KEY = "isDarkMode";
+/**
+ * Where the theme's color scheme API (`shadcn-theme/src/lib/colorScheme.ts`,
+ * `COLOR_SCHEME_KEY`) reads the scheme when it is created. Keep the two in sync.
+ */
+const THEME_STORAGE_KEY = "color-scheme";
 
 /**
  * Blocking script for the preview documents: marks the scheme on `<html>` before
@@ -34,8 +37,20 @@ export function readPreviewColorScheme(): PreviewColorScheme {
     return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-/** Preview side: apply a scheme to this document and to the theme's `ThemeProvider` storage. */
+/**
+ * Preview side: apply the editor's scheme to the theme.
+ *
+ * Once the theme has mounted it owns the scheme through `window.colorSchemeApi`, so
+ * go through it: setting the class directly would leave the API (and the theme's
+ * toggle) out of sync, and its OS listener could flip it back. Before that, mark the
+ * document and store the scheme where the API reads its initial value.
+ */
 export function applyPreviewColorScheme(scheme: PreviewColorScheme) {
+    if (window.colorSchemeApi !== undefined) {
+        window.colorSchemeApi.setColorScheme(scheme);
+        return;
+    }
+
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(scheme);

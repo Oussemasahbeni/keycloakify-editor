@@ -1,8 +1,7 @@
 import type { ClassKey } from "@keycloakify/login-ui/useKcClsx";
 import type { ReactNode } from "react";
 
-import { ThemeProvider } from "#/components/ThemeProvider";
-import { getTheme } from "#/lib/getColorScheme";
+import { ColorSchemeProvider } from "#/components/ColorSchemeProvider";
 
 import "./index.css";
 import { useKcContext } from "./KcContext";
@@ -22,7 +21,7 @@ function Provider(props: { children: ReactNode }) {
 
     const { kcContext } = useKcContext();
 
-    return <ThemeProvider defaultTheme={getTheme(kcContext.darkMode)}>{children}</ThemeProvider>;
+    return <ColorSchemeProvider kcContext={kcContext}>{children}</ColorSchemeProvider>;
 }
 
 export function useStyleLevelCustomization(): StyleLevelCustomization {

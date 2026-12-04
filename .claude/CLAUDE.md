@@ -84,7 +84,7 @@ pnpm -F @keycloakify-editor/shadcn-theme exec keycloakify update-kc-gen
 **Login theme (`src/login/`)** — provider tree in `KcPage.tsx`:
 
 ```
-KcContextProvider → I18nProvider → KcClsxProvider (doUseDefaultCss: false) → ThemeProvider → PageIndex
+KcContextProvider → I18nProvider → KcClsxProvider (doUseDefaultCss: false) → ColorSchemeProvider → PageIndex
 ```
 
 - **Page routing** (`pages/PageIndex.tsx`): switch on `kcContext.pageId` (e.g. `"login.ftl"`) to lazy-loaded pages. Each page is `pages/{page-name}/` with an `index.ts` barrel, `Page.tsx`, optional `Page.stories.tsx`. Each `Page.tsx` calls `assert(kcContext.pageId === "...")` then renders `<Template>`.
@@ -92,12 +92,13 @@ KcContextProvider → I18nProvider → KcClsxProvider (doUseDefaultCss: false) �
 - **Context extension** (`KcContext.ts`): adds `properties: Record<KcEnvName, string>` (typed env vars), `darkMode?: boolean`, `client.baseUrl`.
 - **i18n** (`i18n.ts`): `i18nBuilder` from `@keycloakify/login-ui/i18n`, custom keys across 30 locales. Add keys via `.withCustomTranslations({...})`.
 - **Asset URLs** (`src/lib/resolveAssetUrl.ts`): handles the `%BASE_URL%/filename` pattern for self-hosted assets in `public/`.
-- **Style injection** (`styleLevelCustomization.tsx`): sets `doUseDefaultCss: false`, wraps children in `ThemeProvider` (dark/light/system), imports `./index.css` (Tailwind entry).
+- **Style injection** (`styleLevelCustomization.tsx`): sets `doUseDefaultCss: false`, wraps children in `ColorSchemeProvider`, imports `./index.css` (Tailwind entry).
+- **Color scheme** (`src/lib/colorScheme.ts`): one `window.colorSchemeApi` per page, shared by the login and account themes. Precedence: realm `darkMode === false` → `?color-scheme=` URL param (kept in sessionStorage for the tab) → user's choice (localStorage `color-scheme`, written only by `setColorScheme`) → `system` (follows the OS live). `public/keycloak-theme/{login,account}/early-color-scheme.js` are plain-JS copies that create the API before first paint on real Keycloak pages; keep all three in sync by hand. `ColorSchemeProvider` reads it with `useSyncExternalStore`; `useColorScheme()` is the hook.
 - **Password-confirm toggle** (`components/UserProfileFormFields/DO_MAKE_USER_CONFIRM_PASSWORD.ts`): single boolean controlling whether registration requires re-entering the password.
 
 **Email templates (`src/email/`)** — `jsx-email`, compiled during `build-keycloak-theme` via the `keycloakify-emails` Vite plugin's `postBuild` hook. Email i18n is a **separate system** from login i18n: `src/email/i18n.ts` uses `i18next`/`react-i18next` with JSON in `src/email/locales/{locale}/translation.json`.
 
-**Shared components** (`src/components/`): shadcn/ui components + `ThemeProvider`.
+**Shared components** (`src/components/`): shadcn/ui components + `ColorSchemeProvider` (React view of the color scheme API).
 
 **Storybook** (`.storybook/`): `preview.ts` injects a global decorator mirroring all Keycloak env vars as toolbar controls. Stories take `kcContext` as a prop, mocked via `src/login/mocks/getKcContextMock.ts`.
 
@@ -156,7 +157,7 @@ pnpm db:generate  # drizzle-kit generate (also db:migrate / db:push / db:pull / 
 
 ### Structure
 
-- `src/routes/` — file-based routes: `__root.tsx` (`ssr: false`, so only the shell is server-rendered; renders pages once `isOidcReady`), `_editor.tsx` (the editor layout, pathless so the editor lives at the root; search params `?themeId=` opens a saved theme, `?share=` opens a shared one as an unsaved copy), `_editor.index.tsx` (redirects `/` to `/login`, keeping the search params), `dashboard.tsx` (the signed-in user's saved themes), `_editor.login.tsx` / `_editor.email.tsx` / `_editor.account.tsx` (the three surfaces, served at `/login`, `/email`, `/account`), `preview.login.tsx` (`ssr: false`; the isolated document loaded into the login preview iframe), `preview.account.$.tsx` (`ssr: false`; the account console rendered from source, splat so its inner react-router paths still match).
+- `src/routes/` — file-based routes: `__root.tsx` (`ssr: false`, so only the shell is server-rendered; renders pages once `isOidcReady`), `_editor.tsx` (the editor layout, pathless so the editor lives at the root; search params `?themeId=` opens a saved theme, `?share=` opens a shared one as an unsaved copy), `_editor.index.tsx` (redirects `/` to `/login-theme`, keeping the search params), `dashboard.tsx` (the signed-in user's saved themes), `_editor.login-theme.tsx` / `_editor.email-theme.tsx` / `_editor.account-theme.tsx` (the three surfaces, served at `/login-theme`, `/email-theme`, `/account-theme`), `preview.login-theme.tsx` (`ssr: false`; the isolated document loaded into the login preview iframe), `preview.account-theme.$.tsx` (`ssr: false`; the account console rendered from source, splat so its inner react-router paths still match).
 - `src/features/editor/` — one folder per editor **surface** plus shared code:
     - `login/`, `email/`, `account/` — each has `sidebar/` (the controls) and `preview/` (`preview-iframe.tsx` hosts that surface's preview, plus toolbars); `login/` also has `hooks/use-preview-channel.ts` and `stories/` (the **preview catalog**: `pages.ts` defines ~40 login pages with named scenarios whose `overrides` are deep-merged over the base mock; helpers in `helpers.ts`; `types.ts` defines `PageId`); `account/hooks/use-account-preview-channel.ts`.
     - `header/` — `editor-header`, `surface-switch`, `export-button` (calls the `generateJar` server fn), `import-button` (`parseThemeJar`), `user-menu`.
@@ -173,10 +174,10 @@ pnpm db:generate  # drizzle-kit generate (also db:migrate / db:push / db:pull / 
 
 Each surface renders the _real_ theme in an isolated same-origin iframe. Understanding a flow requires reading both sides:
 
-- **Login** — `features/editor/login/preview/preview-iframe.tsx` embeds `/preview/login` and calls `usePublishPreview`; `routes/preview.login.tsx` calls `useReceivePreview`. Transport is a same-origin **`BroadcastChannel("kc-preview")`** (`login/hooks/use-preview-channel.ts`), so a preview opened in a new tab also receives updates. Messages: `{ type: "request" }` (sent by the preview on mount; the editor answers with current state + assets, since BroadcastChannel doesn't buffer), `{ type: "state", state: { pageId, storyId, colorScheme, config, locale } }`, `{ type: "assets", assets }` (uploaded `File`s). Known limitation: the channel name is fixed, so two editor tabs share it.
+- **Login** — `features/editor/login/preview/preview-iframe.tsx` embeds `/preview/login-theme` and calls `usePublishPreview`; `routes/preview.login-theme.tsx` calls `useReceivePreview`. Transport is a same-origin **`BroadcastChannel("kc-preview")`** (`login/hooks/use-preview-channel.ts`), so a preview opened in a new tab also receives updates. Messages: `{ type: "request" }` (sent by the preview on mount; the editor answers with current state + assets, since BroadcastChannel doesn't buffer), `{ type: "state", state: { pageId, storyId, colorScheme, config, locale } }`, `{ type: "assets", assets }` (uploaded `File`s). Known limitation: the channel name is fixed, so two editor tabs share it.
 - Scenario `overrides` can contain **non-cloneable functions** (e.g. `messagesPerField.get`), so they are never sent; the preview re-resolves them locally via `getStory(pageId, storyId)` and builds the context with `getKcContextMock({ pageId, overrides })`, mapping config onto `SHADCN_THEME_*` properties.
-- Color scheme is applied by toggling the `dark` class **and** writing `localStorage["isDarkMode"]` — the theme's `ThemeProvider` reads that key on every (re)mount, and a locale change remounts `KcPage`.
-- **Account** — `features/editor/account/preview/preview-iframe.tsx` ↔ `routes/preview.account.$.tsx` use `window.postMessage` with `kc-account-preview:*` messages (`request-config`, `ready`, `config`, `branding`); both sides check `event.origin === window.location.origin` **and** the exact source window (`account/hooks/use-account-preview-channel.ts`).
+- Color scheme: the theme owns it through one `window.colorSchemeApi` per page (`shadcn-theme/src/lib/colorScheme.ts`). Once `KcPage` has mounted the preview calls `window.colorSchemeApi.setColorScheme(...)`; before that, `previewColorSchemeScript` / `applyPreviewColorScheme` set the class and `localStorage["color-scheme"]`, which is where the API reads its initial value. A locale change remounts `KcPage` but keeps the same API.
+- **Account** — `features/editor/account/preview/preview-iframe.tsx` ↔ `routes/preview.account-theme.$.tsx` use `window.postMessage` with `kc-account-preview:*` messages (`request-config`, `ready`, `config`, `branding`); both sides check `event.origin === window.location.origin` **and** the exact source window (`account/hooks/use-account-preview-channel.ts`).
 - **Email** — no channel: `email/preview/preview-iframe.tsx` calls the `renderEmailPreviewFn` server function and shows the returned HTML via `srcDoc`.
 
 Build wiring (`vite.config.ts`): `ssr.noExternal` bundles the theme (source-only) and `@keycloakify/keycloak-account-ui` (extensionless ESM) for SSR rather than externalizing them; `viteReact({ compiler: true })` runs Oxc's native React Compiler pass (needs the optional `oxc-transform-react` dev dependency, no Babel) — so manual `useMemo`/`useCallback` for identity is unnecessary in app code, but components that break the rules of React are silently skipped.
@@ -185,4 +186,4 @@ Build wiring (`vite.config.ts`): `ssr.noExternal` bundles the theme (source-only
 
 - **Auto-generated, never hand-edit:** `packages/shadcn-theme/src/kc.gen.tsx`, `apps/editor/src/routeTree.gen.ts`.
 - The theme's `exports` paths (`./preview`, `./theme`, `./email`, `./email-preview`, `./account-preview`) are load-bearing for the editor — refactor them in lockstep with the editor's imports.
-- Preview `overrides` containing functions can't be structured-cloned across the preview channel; keep their resolution inside `routes/preview.login.tsx`.
+- Preview `overrides` containing functions can't be structured-cloned across the preview channel; keep their resolution inside `routes/preview.login-theme.tsx`.

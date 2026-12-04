@@ -48,7 +48,7 @@ export type AccountKcContextParams = {
     serverBaseUrl: string;
     realm: string;
     clientId: string;
-    /** Root-relative path this document is mounted at, e.g. `/preview/account/`. */
+    /** Root-relative path this document is mounted at, e.g. `/preview/account-theme/`. */
     consolePath: string;
     locale: string;
     properties?: Partial<KcContext["properties"]>;
