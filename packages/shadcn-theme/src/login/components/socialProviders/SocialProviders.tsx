@@ -4,6 +4,7 @@ import { useKcClsx } from "@keycloakify/login-ui/useKcClsx";
 import { useEffect, useState } from "react";
 import { assert } from "tsafe/assert";
 
+import { Badge } from "#/components/ui/badge";
 import { buttonVariants } from "#/components/ui/button";
 import { Spinner } from "#/components/ui/spinner";
 import { cn } from "#/lib/utils";
@@ -11,7 +12,6 @@ import { useI18n } from "#/login/i18n.ts";
 import { useKcContext } from "#/login/KcContext.ts";
 
 import useProviderLogos from "./useProviderLogos";
-import { Badge } from '#/components/ui/badge';
 
 const LAST_PROVIDER_KEY = "lastSocialProvider";
 

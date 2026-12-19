@@ -1,12 +1,12 @@
 import { assert } from "tsafe/assert";
 
+import { SocialProviders } from "#/login/components/socialProviders/SocialProviders.tsx";
 import { useI18n } from "#/login/i18n.ts";
 import { useKcContext } from "#/login/KcContext.ts";
 
 import { Template } from "../../components/Template";
 import { Form } from "./Form";
 import { Info } from "./Info";
-import { SocialProviders } from '#/login/components/socialProviders/SocialProviders.tsx';
 
 export function Page() {
     const { kcContext } = useKcContext();

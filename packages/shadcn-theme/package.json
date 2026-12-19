@@ -1,6 +1,6 @@
 {
     "name": "@keycloakify-editor/shadcn-theme",
-    "version": "250004.0.23",
+    "version": "250005.0.0",
     "private": false,
     "description": "Starter for Keycloakify themes using React, Shadcn, TailwindCSS and Keycloakify",
     "keywords": [],
