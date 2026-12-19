@@ -27,7 +27,7 @@ export function Page() {
                     </Button>
                 </form>
 
-                {!logoutConfirm.skipLink && client.baseUrl && (
+                {!logoutConfirm.skipLink && client?.baseUrl && (
                     <div className="flex justify-end">
                         <a
                             href={client.baseUrl}

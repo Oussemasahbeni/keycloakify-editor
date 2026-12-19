@@ -94,7 +94,7 @@ export function Page() {
                     );
                 }
 
-                if (kcContext.client.baseUrl) {
+                if (kcContext.client?.baseUrl) {
                     return (
                         <a
                             href={kcContext.client.baseUrl}

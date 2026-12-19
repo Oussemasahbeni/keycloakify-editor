@@ -65,7 +65,7 @@ describe("customizeThemeJar (Tier A: config baking)", () => {
         const before = readEntry(template, LOGIN_PROPS);
         const after = readEntry(result, LOGIN_PROPS);
 
-        for (const line of ["parent=keycloak", "darkMode=true"]) {
+        for (const line of ["parent=base", "darkMode=true"]) {
             expect(before).toContain(line);
             expect(after).toContain(line);
         }

@@ -202,7 +202,7 @@
 # shared/keycloak-ui-shared/controls/table/TableToolbar.tsx
 # === Owned files end =====
 
-# === @keycloakify/login-ui v250004.8.0 ===
+# === @keycloakify/login-ui v250004.8.2 ===
 
 # === @keycloakify/keycloak-ui-shared v260700.0.3 ===
 /shared/SessionExpirationWarningOverlay.tsx

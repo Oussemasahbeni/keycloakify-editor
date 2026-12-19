@@ -389,8 +389,8 @@ importers:
         specifier: ~260700.0.3
         version: 260700.0.3(@keycloak/keycloak-admin-client@26.7.0)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-styles@5.4.1)(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(oidc-spa@10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6))(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react@19.2.6)
       '@keycloakify/login-ui':
-        specifier: ~250004.8.0
-        version: 250004.8.0(tsafe@1.8.12)
+        specifier: ~250004.8.2
+        version: 250004.8.2(tsafe@1.8.12)
       '@patternfly/patternfly':
         specifier: ^5.4.2
         version: 5.4.2
@@ -431,8 +431,8 @@ importers:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       keycloakify:
-        specifier: ^11.16.1
-        version: 11.16.1
+        specifier: ^11.16.7
+        version: 11.16.7
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
@@ -2040,8 +2040,8 @@ packages:
       react-hook-form: 7.70.0
       react-i18next: ^16.5.1
 
-  '@keycloakify/login-ui@250004.8.0':
-    resolution: {integrity: sha512-3JIRCqBr7maSnyadhMSARMYB2J3LYddKUQHg2cWkicc2bGIfXSnCqkN/FaiTWIacju3yS16+ZkDjYfUpLFv3NA==}
+  '@keycloakify/login-ui@250004.8.2':
+    resolution: {integrity: sha512-p+lbSSn5sa7mBvvG0iJVmkeKQSBXt8jH5tPQUuWAXLwTWkCzaFhLanCzmU6ab1Ze9N+hG7hFO1eDNw8hn+d43g==}
     peerDependencies:
       tsafe: ^1.8.5
 
@@ -6363,8 +6363,8 @@ packages:
       react:
         optional: true
 
-  keycloakify@11.16.1:
-    resolution: {integrity: sha512-upPGc/GCfa2McUoJVOHVVFiZ36rbYWBUP7NGwGb4cVCJbIWXCAvLeDouclXzSTyC/3xZIV8v0VW3C8ftNTXQBA==}
+  keycloakify@11.16.7:
+    resolution: {integrity: sha512-FUyVAHDb/Rm8i1q4qC1reArvDJpJGTpLrmogdiOtO5vrRuuvWeONhiMGmjKiGpG0XMAc8dtuBRnKnDUvd/edzg==}
     hasBin: true
 
   keyv@4.5.4:
@@ -9609,7 +9609,7 @@ snapshots:
       react-hook-form: 7.85.0(react@19.2.6)
       react-i18next: 16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2)
 
-  '@keycloakify/login-ui@250004.8.0(tsafe@1.8.12)':
+  '@keycloakify/login-ui@250004.8.2(tsafe@1.8.12)':
     dependencies:
       tsafe: 1.8.12
 
@@ -11497,14 +11497,14 @@ snapshots:
       '@tanstack/store': 0.11.2
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
-      use-sync-external-store: 1.6.0(react@19.2.6)
+      use-sync-external-store: 1.7.0(react@19.2.6)
 
   '@tanstack/react-store@0.9.3(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       '@tanstack/store': 0.9.3
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
-      use-sync-external-store: 1.6.0(react@19.2.6)
+      use-sync-external-store: 1.7.0(react@19.2.6)
     optional: true
 
   '@tanstack/router-core@1.171.14':
@@ -11739,7 +11739,7 @@ snapshots:
   '@testing-library/dom@10.4.1':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.2
+      '@babel/runtime': 7.29.7
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -12248,9 +12248,9 @@ snapshots:
   babel-dead-code-elimination@1.0.12(supports-color@7.2.0):
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
-      '@babel/parser': 7.29.7
+      '@babel/parser': 7.29.9
       '@babel/traverse': 7.29.7(supports-color@7.2.0)
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.8
     transitivePeerDependencies:
       - supports-color
 
@@ -12814,6 +12814,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.1
       '@esbuild/win32-ia32': 0.28.1
       '@esbuild/win32-x64': 0.28.1
+    optional: true
 
   esbuild@0.28.2:
     optionalDependencies:
@@ -13717,7 +13718,7 @@ snapshots:
       jsx-email: 3.2.1(@jsx-email/plugin-inline@2.0.0)(@jsx-email/plugin-minify@2.0.0)(@jsx-email/plugin-pretty@2.0.0)(@types/node@25.9.1)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(canispam@1.0.0(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.9.9)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)(tsx@4.22.3)(typescript@7.0.2)(use-sync-external-store@1.6.0(react@19.2.6))
       react: 19.2.6
 
-  keycloakify@11.16.1:
+  keycloakify@11.16.7:
     dependencies:
       tsafe: 1.8.12
 
@@ -15349,7 +15350,7 @@ snapshots:
 
   tsx@4.22.3:
     dependencies:
-      esbuild: 0.28.1
+      esbuild: 0.28.2
     optionalDependencies:
       fsevents: 2.3.3
 
