@@ -58,6 +58,7 @@ jobs:
             from_version: ${{ steps.step1.outputs.from_version }}
             to_version: ${{ steps.step1.outputs.to_version }}
             is_upgraded_version: ${{ steps.step1.outputs.is_upgraded_version }}
+            is_unpublished_version: ${{ steps.step1.outputs.is_unpublished_version }}
         steps:
             - uses: actions/checkout@v6
               with:
@@ -79,6 +80,13 @@ jobs:
                     echo "is_upgraded_version=true"  >> "$GITHUB_OUTPUT"
                   else
                     echo "is_upgraded_version=false" >> "$GITHUB_OUTPUT"
+                  fi
+                  # npm gets its own check: a failed publish is retried on the next push to main,
+                  # without bumping the version. A staged version stays unpublished until approved.
+                  if npm view "@oussemasahbeni/keycloakify-login-shadcn@$TO" version --silent >/dev/null 2>&1; then
+                    echo "is_unpublished_version=false" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "is_unpublished_version=true"  >> "$GITHUB_OUTPUT"
                   fi
 
     create_github_release:
@@ -150,7 +158,7 @@ jobs:
     publish_to_npm:
         runs-on: ubuntu-latest
         needs: [check_if_version_upgraded, security_scan]
-        if: needs.check_if_version_upgraded.outputs.is_upgraded_version == 'true'
+        if: needs.check_if_version_upgraded.outputs.is_unpublished_version == 'true'
         permissions:
             contents: read
             id-token: write
@@ -169,7 +177,12 @@ jobs:
             - name: Prepare NPM Package
               run: pnpm theme:prepare
 
-            - name: Publish to NPM
+            # Staged publishing needs npm 11.15.0+; the npm bundled with Node may be older.
+            - run: npm install -g npm@latest
+
+            # The trusted publisher only allows staging: a maintainer then approves the
+            # version (with 2FA) on npmjs.com → Staged Packages, or with `npm stage approve`.
+            - name: Stage the NPM release
               run: |
                   cd packages/shadcn-theme/keycloak-theme_to_publish
-                  npm publish --access public --provenance
+                  npm stage publish --access public --provenance
