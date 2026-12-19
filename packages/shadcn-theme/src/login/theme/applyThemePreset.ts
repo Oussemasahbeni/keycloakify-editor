@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react";
 
 import type { KcEnvName } from "#/kc.gen.tsx";
+import { syncThemeColorMeta } from "#/lib/colorScheme";
 
 import { resolveRadiusPreset, resolveThemeFont, resolveThemeTokens } from "./ThemeUtils";
 
@@ -104,10 +105,12 @@ export function applyThemePreset(properties: ThemePresetProperties) {
 
     if (radius) {
         root.style.setProperty("--keycloakify-shadcn-radius", radius);
-        return;
+    } else {
+        root.style.removeProperty("--keycloakify-shadcn-radius");
     }
 
-    root.style.removeProperty("--keycloakify-shadcn-radius");
+    // The palette changed the page background; the browser toolbar tint follows it.
+    syncThemeColorMeta();
 }
 
 export function useApplyThemePresetFromProperties(properties: ThemePresetProperties) {

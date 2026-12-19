@@ -49,6 +49,8 @@ export function getAndMaybeInitColorSchemeApi(params: { kcContext: KcContextLike
         root.style.colorScheme = isDark ? "dark" : "light";
         root.classList.toggle("dark", isDark);
         root.classList.toggle("light", !isDark);
+
+        syncThemeColorMeta();
     };
 
     apply();
@@ -80,6 +82,31 @@ export function getAndMaybeInitColorSchemeApi(params: { kcContext: KcContextLike
     window.colorSchemeApi = colorSchemeApi;
 
     return colorSchemeApi;
+}
+
+/**
+ * Points `<meta name="theme-color">` (the browser toolbar tint on mobile and in
+ * installed web apps) at the page background as it currently resolves, so it
+ * follows both the color scheme and the base palette.
+ */
+export function syncThemeColorMeta(): void {
+    const root = document.documentElement;
+
+    // Empty while the stylesheet isn't loaded yet (the early script runs in <head>):
+    // fall back to the default palette's background until the next call.
+    const background =
+        getComputedStyle(root).getPropertyValue("--background").trim() ||
+        (root.classList.contains("dark") ? "#0A0A0A" : "#FFFFFF");
+
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+    if (meta === null) {
+        meta = document.createElement("meta");
+        meta.name = "theme-color";
+        document.head.appendChild(meta);
+    }
+
+    meta.content = background;
 }
 
 function parseColorScheme(value: string | null): ColorScheme | undefined {
