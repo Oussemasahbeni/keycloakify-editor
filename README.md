@@ -1,459 +1,149 @@
-# Keycloakify Shadcn Starter
+# Keycloakify Editor
 
-A modern, production-ready Keycloak login theme built with React, TypeScript, Tailwind CSS v4, shadcn/ui, and Keycloakify v11.
+> A **shadcn/ui + Tailwind v4** Keycloak login theme, plus a **visual editor** that lets you tweak it live and export a ready-to-deploy `.jar` — no FreeMarker required.
 
+<p align="left">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA.svg?logo=react&logoColor=white" />
+  <img alt="Tailwind v4" src="https://img.shields.io/badge/Tailwind-v4-38BDF8.svg?logo=tailwindcss&logoColor=white" />
+  <img alt="Keycloakify v11" src="https://img.shields.io/badge/Keycloakify-v11-4D4D4D.svg" />
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-workspace-F69220.svg?logo=pnpm&logoColor=white" />
+</p>
 
-
-[![CI](https://github.com/keycloakify/keycloakify/actions/workflows/ci.yaml/badge.svg)](https://github.com/keycloakify/keycloakify/actions/workflows/ci.yaml)
-[![npm downloads](https://img.shields.io/npm/dm/@oussemasahbeni/keycloakify-login-shadcn)](https://www.npmjs.com/package/@oussemasahbeni/keycloakify-login-shadcn)
-[![npm version](https://img.shields.io/npm/v/@oussemasahbeni/keycloakify-login-shadcn.svg)](https://www.npmjs.com/package/@oussemasahbeni/keycloakify-login-shadcn)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Oussemasahbeni/keycloakify-shadcn-starter/blob/main/LICENSE)
-
+<!-- Add a screenshot or GIF of the editor here — e.g. ![Editor](./docs/editor.png) -->
 
 ---
+
+## What's inside
+
+This is a **pnpm workspace monorepo** with two projects that share one source of truth for the theme:
+
+| Package | Name | What it is |
+| ------- | ---- | ---------- |
+| [`packages/shadcn-theme`](./packages/shadcn-theme) | `@keycloakify-editor/shadcn-theme` | The Keycloak **login + email theme** — React 19, TypeScript, Tailwind CSS v4, shadcn/ui, [Keycloakify](https://www.keycloakify.dev/) v11. Builds to a `.jar` you drop into Keycloak. |
+| [`apps/editor`](./apps/editor) | `@keycloakify-editor/app` | A [TanStack Start](https://tanstack.com/start) web app: a **visual editor** that renders the *real* theme in an iframe so you can adjust layout, colors, fonts and branding, preview every login page, and **export / import** a themed `.jar`. |
+
+The editor consumes the theme as a `workspace:*` dependency and drives it through a small typed contract (option arrays, defaults, and the `SHADCN_THEME_*` property keys), so the live preview and the downloaded `.jar` can never drift apart.
 
 ## Features
 
-- **Modern UI** - Beautiful, responsive design using Tailwind CSS v4 and shadcn/ui components
-- **Three Layout Modes** - `two-column`, `centered-card`, and `image-aside` layouts controlled from env vars
-- **Shadcn-Inspired Theming** - Curated accent presets, base palettes, radius presets, and font presets
-- **Dark Mode** - Built-in dark/light/system theme toggle with persistent preferences
-- **Custom Email Templates** - Styled email templates using jsx-email for all Keycloak events
-- **Complete Login Flow** - All 35+ Keycloak login pages fully customized
-- **Social Login Providers** - Pre-styled icons for 16+ OAuth providers (Google, GitHub, Microsoft, etc.)
-- **Storybook Integration** - Visual testing with live toolbar controls for locale, layout, theme, font, radius, and placeholders
-- **RTL Support** - Layout and form behavior adapted for right-to-left locales such as Arabic
-- **Vite Powered** - Fast development with HMR and optimized builds
-- **Type-Safe** - Full TypeScript support throughout the codebase
+- 🎨 **Live visual editing** — change layout, primary/base colors, radius, font and branding, and see the real theme update instantly.
+- 🖼️ **Branding uploads** — logos (light/dark), favicon, aside/side-panel images, baked straight into the `.jar`.
+- 📄 **Every page covered** — ~40 login-flow pages (login, register, OTP, recovery, consent, errors…) previewable with realistic mock data.
+- 📦 **Export → deploy** — download a self-contained Keycloak theme `.jar`; the current settings are baked as `theme.properties` defaults (still overridable per-realm via env vars).
+- 🔁 **Import round-trip** — re-open a `.jar` the editor produced and every setting, image and name rehydrates for further editing.
+- ✉️ **Email theming** — themed transactional email templates via [`jsx-email`](https://jsx.email/).
+- 🌗 **Light / dark** and 30 locales out of the box.
 
----
+## Quick start
 
-## Quick Start with npm
-
-Get started quickly by using the published npm package in your own project.
-
-### Step 1: Create a new Vite + React + TypeScript project
+**Prerequisites:** Node `>=20.19`, [pnpm](https://pnpm.io/) `12`.
 
 ```bash
-pnpm create vite
-```
-
-When prompted:
-
-- **Project name:** `keycloak-theme` (or your preferred name)
-- **Select a framework:** Choose **React**
-- **Select a variant:** Choose **TypeScript**
-
-```bash
-cd keycloak-theme
-```
-
-### Step 2: Install dependencies
-
-```bash
-pnpm add keycloakify @oussemasahbeni/keycloakify-login-shadcn
+git clone https://github.com/Oussemasahbeni/keycloakify-editor.git
+cd keycloakify-editor
 pnpm install
 ```
 
-### Step 3: Initialize Keycloakify
+Then pick a workflow:
 
 ```bash
-npx keycloakify init
+# Develop the theme UI in Storybook (the primary theme workflow, port 6006)
+pnpm theme:storybook
+
+# Run the visual editor (port 3000)
+pnpm editor:dev
+
+# Build the deployable Keycloak theme .jar → packages/shadcn-theme/dist_keycloak/
+pnpm theme:build-keycloak-theme
 ```
 
-When prompted:
+## Repository layout
 
-- **Which theme type would you like to initialize?** Select **(x) login**
-- **Do you want to install the Stories?** Select **(x) Yes (Recommended)**
-
-### Step 4: Configure Vite
-
-Update your `vite.config.ts` to include Tailwind CSS, path aliases, and the Keycloakify plugin:
-
-```typescript
-import react from "@vitejs/plugin-react";
-import { keycloakify } from "keycloakify/vite-plugin";
-import { defineConfig } from "vite";
-import path from "node:path";
-import tailwindcss from "@tailwindcss/vite";
-
-// https://vite.dev/config/
-export default defineConfig({
-    plugins: [
-        react(),
-        tailwindcss(),
-        keycloakify({
-            accountThemeImplementation: "none",
-            themeName: "your-theme-name",
-            environmentVariables: [
-                {
-                    name: "SHADCN_THEME_LOGO_WHITE_URL",
-                    default: ""
-                },
-                {
-                    name: "SHADCN_THEME_LOGO_DARK_URL",
-                    default: ""
-                },
-                { name: "SHADCN_THEME_APP_NAME", default: "Acme Inc." },
-                { name: "SHADCN_THEME_LAYOUT", default: "two-column" },
-                { name: "SHADCN_THEME_SIDE_IMAGE_URL", default: "" },
-                { name: "SHADCN_THEME_PRESET", default: "neutral" },
-                { name: "SHADCN_THEME_BASE", default: "neutral" },
-                { name: "SHADCN_THEME_RADIUS", default: "default" },
-                { name: "SHADCN_THEME_FONT", default: "geist" },
-                { name: "SHADCN_THEME_PLACEHOLDER", default: "true" }
-            ]
-        })
-    ],
-    resolve: {
-        alias: {
-            "@": path.resolve(__dirname, "./src")
-        }
-    }
-});
+```
+.
+├── apps/
+│   └── editor/            # @keycloakify-editor/app — TanStack Start visual editor
+├── packages/
+│   ├── shadcn-theme/      # @keycloakify-editor/shadcn-theme — the Keycloak theme (published)
+│   └── spartan-theme/     # placeholder for a future theme
+├── package.json           # root workspace scripts
+└── pnpm-workspace.yaml
 ```
 
-### Step 5: Configure TypeScript paths
-
-Add the path alias to your `tsconfig.app.json` and `tsconfig.json`:
-
-```diff
- //tsconfig.node.json
- {
-     // ...
--    "module": "nodenext",
-+    "module": "ESNext",
-+    "moduleResolution": "Bundler",
- }
-```
-
-```jsonc
-// tsconfig.app.json
-{
-    "compilerOptions": {
-        "paths": {
-            "@/*": ["./src/*"]
-        }
-    }
-}
-```
-
-### Step 7: Initializing Git
-
-Using Git is a requirement. It enables Keycloakify to track the files you have customized vs the files that you're just inheriting from the keycloakify-login-shadcn NPM package.
-
-```bash
-git init .
-git add -A
-git commit -m "Initial commit"
-```
-
-### Step 8: Run Storybook and build
-
-```bash
-# Run Storybook for component development and testing
-pnpm storybook
-
-# Build the JAR file to import in Keycloak, see https://docs.keycloakify.dev/deploying-your-theme
-pnpm build-keycloak-theme
-
-# Test in a local Keycloak. More info: https://docs.keycloakify.dev/testing-your-theme/inside-of-keycloak
-pnpm exec keycloakify start-keycloak
-```
-
-That's it! You now have a fully functional Keycloak login theme using the published package.
-
-### Before You Start
-
-Before customizing the theme, watch this short Keycloakify overview. It explains the core concepts you need to understand how your changes are applied in Keycloak.
-
-[Watch the Keycloakify overview video](https://www.youtube.com/watch?v=0peJITq1WXU)
-
----
-
-## Development (for contributors)
-
-If you want to clone this repository and develop/customize the theme locally:
-
-### Prerequisites
-
-- Node.js 18+
-- pnpm (or npm/yarn)
-- [Maven](https://maven.apache.org/) (for building the theme JAR)
-
-### Clone and Install
-
-```bash
-# Clone the repository
-git clone https://github.com/Oussemasahbeni/keycloakify-shadcn-starter.git
-cd keycloakify-shadcn-starter
-
-# Install dependencies
-pnpm install
-```
-
-### Development Commands
-
-```bash
-# Start development server with hot reload
-pnpm dev
-
-# Run Storybook for component development
-pnpm storybook
-
-# Preview email templates
-pnpm emails:preview
-
-# Build the Keycloak theme JAR
-pnpm build-keycloak-theme
-```
-
----
-
-## Theme Configuration
-
-The login theme is primarily customized through Keycloakify environment variables. These values are available in both the built Keycloak theme and Storybook.
-
-### Environment Variables
-
-| Variable                      | Default                                          | Allowed values                                | Description                                                                                       |
-| ----------------------------- | ------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `SHADCN_THEME_LOGO_WHITE_URL` | `""` | Any image URL or `%BASE_URL%/filename` | Logo used in light mode. Use `%BASE_URL%/logo.svg` to self-host via `public/`. |
-| `SHADCN_THEME_LOGO_DARK_URL`  | `""` | Any image URL or `%BASE_URL%/filename` | Logo used in dark mode. Use `%BASE_URL%/logo.svg` to self-host via `public/`. |
-| `SHADCN_THEME_SIDE_IMAGE_URL` | `""` | Any image URL or `%BASE_URL%/filename` | `image-aside` panel image. Use `%BASE_URL%/image.jpg` to self-host via `public/`. | mode.                                                                           |
-| `SHADCN_THEME_LAYOUT`         | `"two-column"`                                   | `two-column`, `centered-card`, `image-aside`  | Selects the outer page layout used by `Template.tsx`.                                             |
-| `SHADCN_THEME_PRESET`         | `"neutral"`                                      | See accent preset list below                  | Selects the shadcn-style accent color family used for primary actions.                            |
-| `SHADCN_THEME_BASE`           | `"neutral"`                                      | See base palette list below                   | Selects the neutral surface palette used for backgrounds, cards, borders, muted states, and ring. |
-| `SHADCN_THEME_RADIUS`         | `"default"`                                      | `default`, `none`, `small`, `medium`, `large` | Controls the global border radius token.                                                          |
-| `SHADCN_THEME_FONT`           | `"geist"`                                        | See font preset list below                    | Controls the main theme font family.                                                              |
-| `SHADCN_THEME_PLACEHOLDER`    | `"true"`                                         | `true`, `false`                               | Shows or hides placeholders on supported auth forms.                                              |
-
-`SHADCN_THEME_PLACEHOLDER` currently applies to the fixed auth forms implemented directly in this theme, such as login, login-username, login-password, reset-password, and update-password.
-
-The register page is intentionally not covered by this automatic placeholder toggle. Register fields are dynamic and come from Keycloak user profile configuration, so the theme cannot safely predict which fields will exist. For register and other dynamic profile forms, placeholders should be configured in Keycloak through the user profile field annotations.
-
-### Layout Options
-
-- `two-column`
-- `centered-card`
-- `image-aside`
-
-### Accent Presets
-
-- `neutral`
-- `amber`
-- `blue`
-- `cyan`
-- `emerald`
-- `fuchsia`
-- `green`
-- `indigo`
-- `lime`
-- `orange`
-- `pink`
-- `purple`
-- `red`
-- `rose`
-- `sky`
-- `teal`
-- `violet`
-- `yellow`
-
-### Base Palettes
-
-- `neutral`
-- `stone`
-- `zinc`
-- `mauve`
-- `olive`
-- `mist`
-- `taupe`
-
-### Radius Presets
-
-- `default`
-- `none`
-- `small`
-- `medium`
-- `large`
-
-### Font Presets
-
-- `inter`
-- `geist`
-- `manrope`
-- `figtree`
-- `source-sans-3`
-- `ibm-plex-sans`
-- `lora`
-- `playfair-display`
-- `jetbrains-mono`
-
-### Example Theme Configuration
-
-```ts
-environmentVariables: [
-    {
-        name: "SHADCN_THEME_LOGO_WHITE_URL",
-        default: ""
-    },
-    {
-        name: "SHADCN_THEME_LOGO_DARK_URL",
-        default: ""
-    },
-    { name: "SHADCN_THEME_LAYOUT", default: "two-column" },
-    { name: "SHADCN_THEME_SIDE_IMAGE_URL", default: "" },
-    { name: "SHADCN_THEME_PRESET", default: "neutral" },
-    { name: "SHADCN_THEME_BASE", default: "neutral" },
-    { name: "SHADCN_THEME_RADIUS", default: "default" },
-    { name: "SHADCN_THEME_FONT", default: "geist" },
-    { name: "SHADCN_THEME_PLACEHOLDER", default: "true" }
-];
-```
-
-Example branding combinations:
-
-- `SHADCN_THEME_LAYOUT=image-aside`
-- `SHADCN_THEME_PRESET=indigo`
-- `SHADCN_THEME_BASE=stone`
-- `SHADCN_THEME_RADIUS=medium`
-- `SHADCN_THEME_FONT=manrope`
-- `SHADCN_THEME_PLACEHOLDER=true`
-
-### Storybook Controls
-
-Storybook exposes the same runtime customization model through toolbar controls so you can test combinations without creating duplicate stories.
-
-Available controls:
-
-- locale
-- layout
-- theme preset
-- base palette
-- radius preset
-- font preset
-- placeholder visibility
-
-### Branding Notes
-
-1. **Logo**: Set `SHADCN_THEME_LOGO_WHITE_URL` and `SHADCN_THEME_LOGO_DARK_URL`, or replace `src/login/assets/img/auth-logo.svg`
-2. **Colors**: Use `SHADCN_THEME_PRESET`, `SHADCN_THEME_BASE`, and `SHADCN_THEME_RADIUS`
-3. **Fonts**: Use `SHADCN_THEME_FONT`; the project now uses packaged font imports instead of manual asset-only font wiring
-
-### Internationalization
-
-Add or modify translations in `src/login/i18n.ts`:
-
-```typescript
-.withCustomTranslations({
-    en: {
-        welcomeMessage: "Welcome to Your App",
-        loginAccountTitle: "Login to your account",
-        // ... more translations
-    },
-    fr: { /* French translations */ },
-    ar: { /* Arabic translations */ }
-})
-```
-
-## Email Templates
-
-Custom email templates are built with [jsx-email](https://jsx.email/) and support multiple languages.
-
-### Available Templates
-
-| Template                     | Description                     |
-| ---------------------------- | ------------------------------- |
-| `email-verification.tsx`     | Email verification              |
-| `password-reset.tsx`         | Password reset link             |
-| `executeActions.tsx`         | Required actions                |
-| `identity-provider-link.tsx` | IDP linking                     |
-| `org-invite.tsx`             | Organization invitation         |
-| `event-login_error.tsx`      | Login error notification        |
-| `event-update_password.tsx`  | Password change notification    |
-| `event-update_totp.tsx`      | TOTP configuration notification |
-| And more...                  |                                 |
-
-### Preview Emails Locally
-
-```bash
-pnpm emails:preview
-```
-
-### Email Locales
-
-Translations are in `src/email/locales/{locale}/translation.json`:
-
-- `en/` - English
-- `fr/` - French
-- `ar/` - Arabic
-
----
-
-## Building for Production
-
-### Install Maven
-
-Required for building the Keycloak theme JAR file.
-
-- **macOS**: `brew install maven`
-- **Ubuntu/Debian**: `sudo apt-get install maven`
-- **Windows**: `choco install openjdk && choco install maven`
-
-### Build the Theme
-
-```bash
-pnpm build-keycloak-theme
-```
-
-The built theme will be output as a `.jar` file in the `dist_keycloak/` directory.
-
-### Deploy to Keycloak
-
-1. Copy the `.jar` file to your Keycloak's `providers/` directory
-2. Restart Keycloak
-3. Go to Keycloak Admin Console → **Realm Settings** → **Themes**
-4. Select your custom theme from the dropdown
-
----
-
-## Testing
-
-### Storybook
-
-Run Storybook for visual testing and component documentation:
-
-```bash
-pnpm storybook
-```
-
-### Local Keycloak Testing
-
-For local testing with a Keycloak instance, see the [Keycloakify documentation](https://docs.keycloakify.dev/testing-your-theme).
-
----
+## Commands
+
+All root scripts delegate to a package with `pnpm -F`. Run any package-local script directly with `pnpm -F @keycloakify-editor/<pkg> <script>`.
+
+| Command | Description |
+| ------- | ----------- |
+| `pnpm theme:storybook` | Storybook for the theme (port 6006) — primary theme dev workflow |
+| `pnpm theme:dev` | Vite dev server for the theme (mock `kcContext`) |
+| `pnpm theme:build-keycloak-theme` | Full build → `.jar` in `packages/shadcn-theme/dist_keycloak/` |
+| `pnpm theme:build-storybook` | Static Storybook |
+| `pnpm theme:emails-preview` | Preview the email templates |
+| `pnpm theme:lint` | Lint the theme |
+| `pnpm editor:dev` | Editor dev server (port 3000) |
+| `pnpm editor:build` | Build the editor (self-contained Node server in `.output/`) |
+| `pnpm editor:test` | Editor test suite (Vitest) |
+| `pnpm editor:lint` | Lint the editor |
+| `pnpm fmt` / `pnpm fmt:check` | Format (oxfmt) the whole repo / verify formatting |
+
+## Deploying the theme to Keycloak
+
+1. Build the theme:
+   ```bash
+   pnpm theme:build-keycloak-theme
+   ```
+2. Copy the resulting `packages/shadcn-theme/dist_keycloak/shadcn-theme.jar` into your Keycloak instance's `providers/` directory.
+3. Restart Keycloak, then in the Admin Console select the theme under **Realm settings → Themes → Login theme**.
+
+> 💡 Prefer not to touch the CLI? Use the **editor** (`pnpm editor:dev`) to configure everything visually and click **Export** to download a `.jar` with your settings already baked in.
+
+### Configuration (`SHADCN_THEME_*`)
+
+The theme reads its look from `SHADCN_THEME_*` Keycloak env vars, each with a sensible default baked in — so the `.jar` works with zero configuration, yet stays overridable per realm at deploy time. Key ones:
+
+| Var | Values |
+| --- | ------ |
+| `SHADCN_THEME_LAYOUT` | `two-column` · `centered-card` · `image-aside` |
+| `SHADCN_THEME_PRIMARY` | `neutral` · `blue` · `emerald` · `indigo` · `rose` · … (18 accents) |
+| `SHADCN_THEME_BASE` | `neutral` · `stone` · `zinc` · `mauve` · `olive` · `mist` · `taupe` |
+| `SHADCN_THEME_RADIUS` | `none` · `small` · `default` · `medium` · `large` |
+| `SHADCN_THEME_FONT` | `geist` (default) · `inter` · `manrope` · … |
+
+See the [theme README](./packages/shadcn-theme/README.md) for the complete list, allowed values, and self-hosted-asset (`%BASE_URL%/…`) details.
+
+## Editor configuration
+
+The editor is a full app and needs these server env vars, all of them required: the server answers every request with an error naming the missing ones (see `apps/editor/.env.sample`; `pnpm editor:dev` copies it to `.env` on first run):
+
+| Var | Purpose |
+| --- | ------- |
+| `OIDC_ISSUER_URI` | OIDC issuer for login (`oidc-spa`) |
+| `OIDC_CLIENT_ID` | OIDC client id |
+| `OIDC_ACCESS_TOKEN_EXPECTED_AUDIENCE` | Expected `aud` of access tokens validated by the server (`src/oidc.ts`) |
+| `DATABASE_URL` | Neon Postgres connection string — stores saved themes and purchases (apply the schema with `pnpm -F @keycloakify-editor/app db:migrate`). |
+| `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `THEME_ASSETS_BUCKET` | Neon Object Storage (S3 API) bucket and credential for images uploaded to saved themes. |
+| `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET` | Stripe API key, the one-time price that buys lifetime export access, and the signing secret of the webhook at `/api/stripe/webhook` (locally: the one `stripe listen --forward-to localhost:3000/api/stripe/webhook` prints). |
+
+## Tech stack
+
+- **Theme:** React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Keycloakify v11 · jsx-email · Storybook
+- **Editor:** TanStack Start (Nitro) · React 19 + React Compiler · TanStack Router/Query · Drizzle ORM (Neon) · oidc-spa · Vitest
+- **Tooling:** pnpm workspaces · Vite · oxlint · oxfmt
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+```bash
+pnpm fmt         # format everything (oxfmt)
+pnpm theme:lint  # lint the theme
+pnpm editor:lint # lint + type-check the editor
+pnpm editor:test # run the editor tests
+```
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
+PRs and issues welcome. CI runs format, lint (type-aware), tests and builds (the theme build type-checks with `tsc -b`), so please run the above before submitting.
 
 ## License
 
-This project is licensed under the [MIT License](./LICENSE) © 2026 Oussema Sahbeni.
-
----
-
-## Acknowledgments
-
-- [Keycloakify](https://keycloakify.dev) - For making Keycloak theming with React possible
-- [shadcn/ui](https://ui.shadcn.com) - For the beautiful UI components
-- [Tailwind CSS](https://tailwindcss.com) - For the utility-first CSS framework
-- [jsx-email](https://jsx.email) - For React email templates
+[MIT](./LICENSE) © Oussema Sahbeni

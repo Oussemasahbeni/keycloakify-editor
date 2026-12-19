@@ -1,0 +1,27 @@
+{
+    "include": ["**/*.ts", "**/*.tsx", "eslint.config.js", "prettier.config.js", "vite.config.js"],
+
+    "compilerOptions": {
+        "target": "es2025",
+        "jsx": "react-jsx",
+        "module": "ESNext",
+        "lib": ["es2025", "DOM", "DOM.Iterable"],
+        "types": ["vite/client"],
+
+        /* Bundler mode */
+        "moduleResolution": "bundler",
+        "resolvePackageJsonImports": true,
+        "allowImportingTsExtensions": true,
+        "allowJs": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+
+        /* Linting */
+        "skipLibCheck": true,
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedSideEffectImports": true
+    }
+}

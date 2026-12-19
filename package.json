@@ -1,85 +1,30 @@
 {
-    "name": "keycloakify-starter",
-    "version": "250004.0.24",
-    "description": "Starter for Keycloakify themes using React, Shadcn, TailwindCSS and Keycloakify",
-    "type": "module",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/Oussemasahbeni/keycloakify-shadcn-starter.git"
-    },
-    "bugs": {
-        "url": "https://github.com/Oussemasahbeni/keycloakify-shadcn-starter/issues"
-    },
-    "homepage": "https://github.com/Oussemasahbeni/keycloakify-shadcn-starter#readme",
-    "scripts": {
-        "postinstall": "keycloakify sync-extensions",
-        "prepare": "node scripts/prepare-publish.js",
-        "dev": "vite",
-        "build": "tsc && vite build",
-        "build-storybook": "storybook build",
-        "build-keycloak-theme": "npm run build && keycloakify build",
-        "storybook": "storybook dev -p 6006",
-        "format": "prettier . --write",
-        "emails:check": "email check ./src/email/templates",
-        "emails:preview": "email preview ./src/email/templates"
-    },
-    "license": "MIT",
-    "keywords": [],
-    "packageManager": "pnpm@11.0.0",
-    "dependencies": {
-        "@fontsource-variable/figtree": "^5.2.10",
-        "@fontsource-variable/geist": "^5.2.9",
-        "@fontsource-variable/ibm-plex-sans": "^5.2.8",
-        "@fontsource-variable/inter": "^5.2.8",
-        "@fontsource-variable/jetbrains-mono": "^5.2.8",
-        "@fontsource-variable/lora": "^5.2.8",
-        "@fontsource-variable/manrope": "^5.2.8",
-        "@fontsource-variable/playfair-display": "^5.2.8",
-        "@fontsource-variable/source-sans-3": "^5.2.9",
-        "@keycloakify/login-ui": "~250004.7.0",
-        "@tailwindcss/vite": "^4.3.0",
-        "class-variance-authority": "^0.7.1",
-        "clsx": "^2.1.1",
-        "i18next": "^26.2.0",
-        "input-otp": "^1.4.2",
-        "keycloakify": "^11.15.3",
-        "lucide-react": "^1.16.0",
-        "radix-ui": "latest",
-        "react": "^19.2.6",
-        "react-dom": "^19.2.6",
-        "react-i18next": "^17.0.8",
-        "react-icons": "^5.6.0",
-        "rfc4648": "^1.5.4",
-        "tailwind-merge": "^3.6.0",
-        "tailwindcss": "^4.3.0",
-        "tsafe": "^1.8.5",
-        "tw-animate-css": "^1.4.0"
-    },
-    "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@storybook/react-vite": "^10.4.0",
-        "@types/node": "^25.9.1",
-        "@types/react": "^19.2.15",
-        "@types/react-dom": "^19.2.3",
-        "@typescript-eslint/eslint-plugin": "^8.59.4",
-        "@typescript-eslint/parser": "^8.59.4",
-        "@vitejs/plugin-react": "^6.0.2",
-        "eslint": "^10.4.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-react": "^7.37.5",
-        "eslint-plugin-react-hooks": "^7.1.1",
-        "eslint-plugin-react-refresh": "^0.5.2",
-        "eslint-plugin-storybook": "^10.4.0",
-        "globals": "^17.6.0",
-        "jsx-email": "^3.2.0",
-        "keycloakify-emails": "3.3.1",
-        "prettier": "3.8.3",
-        "storybook": "^10.4.0",
-        "typescript": "^6.0.3",
-        "typescript-eslint": "^8.59.4",
-        "vite": "^8.0.14"
-    },
-    "engines": {
-        "node": "^18.0.0 || >=20.0.0"
-    }
+  "name": "@keycloakify-editor/root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "theme:storybook": "pnpm -F @keycloakify-editor/shadcn-theme storybook",
+    "theme:build-storybook": "pnpm -F @keycloakify-editor/shadcn-theme build-storybook",
+    "theme:build-keycloak-theme": "pnpm -F @keycloakify-editor/shadcn-theme build-keycloak-theme",
+    "theme:dev": "pnpm -F @keycloakify-editor/shadcn-theme dev",
+    "theme:prepare": "pnpm -F @keycloakify-editor/shadcn-theme prepare:publish",
+    "theme:lint": "pnpm -F @keycloakify-editor/shadcn-theme lint",
+    "theme:emails-preview": "pnpm -F @keycloakify-editor/shadcn-theme emails:preview",
+    "editor:dev": "pnpm -F @keycloakify-editor/app dev",
+    "editor:build": "pnpm -F @keycloakify-editor/app build",
+    "editor:lint": "pnpm -F @keycloakify-editor/app lint",
+    "editor:test": "pnpm -F @keycloakify-editor/app test",
+    "fmt": "pnpm -r fmt",
+    "fmt:check": "pnpm -r fmt:check",
+    "doctor": "npx react-doctor@latest --verbose"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:"
+  },
+  "engines": {
+    "node": "^18.0.0 || >=20.0.0"
+  },
+  "packageManager": "pnpm@12.3.4"
 }

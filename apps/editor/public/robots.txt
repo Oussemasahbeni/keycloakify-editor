@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /preview
+
+Sitemap: https://editor.keycloakify.dev/sitemap.xml
