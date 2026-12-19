@@ -37,6 +37,8 @@ If you set these in your Keycloak deployment (environment variables or `theme.pr
     }
     ```
 
+    Remove the `@/*` `paths` from your tsconfig files and the `@` alias from `vite.config.ts`. `tsconfig.app.json` and `tsconfig.node.json` need `"moduleResolution": "bundler"` and `"allowImportingTsExtensions": true`.
+
 - **Environment variables are declared in `src/kc-env.ts`.** The package now ships `src/kc-env.ts` (`KC_ENV_DEFAULTS`). Pass the variables it exports to Keycloakify in `vite.config.ts` instead of listing them by hand:
 
     ```ts
