@@ -10,7 +10,7 @@ allowBuilds:
 
 catalog:
     '@shadcn/lint': ^0.2.0
-    '@tailwindcss/vite': ^4.3.0
+    '@tailwindcss/vite': ^4.3.5
     oxfmt: ^0.63.0
     oxlint: ^1.86.0
     oxlint-tsgolint: ^7.0.2003
