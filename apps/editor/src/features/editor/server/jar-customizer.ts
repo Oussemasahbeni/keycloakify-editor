@@ -19,6 +19,12 @@ const THEME_DIR_PREFIX = `theme/${BASE_THEME_NAME}/`;
 /** Where the login theme serves its static assets (favicons, logos, fonts). */
 const LOGIN_DIST_SUBPATH = "login/resources/dist/";
 
+/**
+ * Where the account theme serves its static assets. The account console reads the
+ * login theme's properties, so a `%BASE_URL%/logo.svg` there resolves here.
+ */
+const ACCOUNT_DIST_SUBPATH = "account/resources/dist/";
+
 /** Where the email theme serves its static assets (logos, fonts). */
 const EMAIL_DIST_SUBPATH = "email/resources/";
 
@@ -57,7 +63,8 @@ export type JarCustomization = {
      */
     themeName: string | undefined;
     /**
-     * Files to write into `login/resources/dist/`, keyed by filename. Overwrites
+     * Files to write into `login/resources/dist/` (and the account theme's
+     * `account/resources/dist/`, which reads the same properties), keyed by filename. Overwrites
      * the entry when the name already exists (e.g. a generated favicon set; see
      * `generateFaviconSet`) or adds a new one (e.g. an uploaded logo). The theme
      * dir is resolved after any rename, so callers pass plain filenames.
@@ -116,6 +123,9 @@ export function customizeThemeJar(templateBytes: Uint8Array, options: JarCustomi
 
     if (options.assets) {
         writeAssets(out, themeName, LOGIN_DIST_SUBPATH, options.assets);
+        // Same files for the account console: it shares the login properties, and
+        // without these copies an uploaded logo is a 404 there.
+        writeAssets(out, themeName, ACCOUNT_DIST_SUBPATH, options.assets);
     }
     if (options.emailAssets) {
         writeAssets(out, themeName, EMAIL_DIST_SUBPATH, options.emailAssets);
