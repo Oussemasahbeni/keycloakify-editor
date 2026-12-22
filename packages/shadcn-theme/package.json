@@ -44,7 +44,7 @@
         "emails:preview": "email preview ./src/email/templates"
     },
     "dependencies": {
-        "@base-ui/react": "^1.9.0",
+        "@base-ui/react": "^1.10.0",
         "@fontsource-variable/figtree": "^5.2.10",
         "@fontsource-variable/geist": "^5.2.9",
         "@fontsource-variable/ibm-plex-sans": "^5.2.8",
