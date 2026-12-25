@@ -1,13 +1,17 @@
 /**
- * Preview twin of `../KcAccountUi.tsx`: identical provider tree, except that the
- * oidc-spa client is not built here. The editor constructs and initialises it
+ * Preview twin of `../KcAccountUi.tsx`: same provider tree, with two differences.
+ *
+ * There is no session expiration warning or "session expired" page: they need oidc-spa
+ * v11's auto-logout API, and the client the editor hands over is still a v10 one.
+ *
+ * The oidc-spa client is not built here. The editor constructs and initialises it
  * (with `sessionRestorationMethod: "full page redirect"`, the one setting that
  * makes the console work inside an iframe) using its own copy of oidc-spa, and
  * hands it over through `setPreviewKeycloak` before this mounts.
  *
  * `KeycloakProvider` skips its own `init()` when handed a client. Only the editor
  * imports this file (through the `./account-preview` export); it is not part of
- * the Keycloak theme build. Keep it in sync with `KcAccountUi`.
+ * the Keycloak theme build. Otherwise keep it in sync with `KcAccountUi`.
  */
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -20,7 +24,6 @@ import { Toaster } from "#/components/ui/toast";
 import { useApplyThemePresetFromProperties } from "#/login/theme/applyThemePreset.ts";
 
 import { KeycloakProvider } from "../../shared/keycloak-ui-shared";
-import { SessionExpirationWarningOverlay } from "../../shared/SessionExpirationWarningOverlay";
 import { environment } from "../environment";
 import { i18n } from "../i18n/i18n";
 import { getKcContext } from "../KcContext";
@@ -66,7 +69,6 @@ export default function AccountPreviewUi() {
             <QueryClientProvider client={queryClient}>
                 <KeycloakProvider environment={environment} keycloak={getPreviewKeycloak()}>
                     <Root />
-                    <SessionExpirationWarningOverlay warnUserSecondsBeforeAutoLogout={45} />
                     <Toaster />
                 </KeycloakProvider>
             </QueryClientProvider>

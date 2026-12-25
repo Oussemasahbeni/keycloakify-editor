@@ -17,10 +17,6 @@ const config = defineConfig({
         oidcSpa({
             browserRuntimeFreeze: {
                 enabled: true,
-                // Keycloakify's account loader reassigns `window.fetch` when it mounts
-                // (in the `/preview/account-theme` document); the freeze would throw on that.
-                // Same exclusion the theme's own account entry point uses.
-                excludes: ["fetch"],
             },
             DPoP: {
                 enabled: true,

@@ -6,7 +6,7 @@
  */
 
 import { CheckIcon, ChevronRightIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Badge } from "#/components/ui/badge";
@@ -17,7 +17,7 @@ import { cn } from "#/lib/utils";
 
 import { type AccountEnvironment } from "..";
 import { label, useEnvironment } from "../../shared/keycloak-ui-shared";
-import { deleteConsent } from "../api/methods";
+import { deleteApplicationSessions, deleteConsent } from "../api/methods";
 import { accountKeys, useAccountMutation, useApplications } from "../api/queries";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Page } from "../components/page/Page";
@@ -38,7 +38,14 @@ export const Applications = () => {
     const { t } = useTranslation();
     const context = useEnvironment<AccountEnvironment>();
 
-    const { data: applications } = useApplications();
+    const { locale } = context.environment;
+    const { data } = useApplications();
+    const applications = useMemo(
+        () =>
+            data &&
+            [...data].sort((a, b) => (a.clientName || a.clientId).localeCompare(b.clientName || b.clientId, locale)),
+        [data, locale],
+    );
     const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
 
     const toggleOpen = (clientId: string) =>
@@ -56,6 +63,19 @@ export const Applications = () => {
         onError: error => toastApiError(t, "removeConsentError", error),
     });
 
+    const endSession = useAccountMutation(
+        (api, { clientId }: { clientId: string; name: string }) => deleteApplicationSessions(api, clientId),
+        {
+            invalidates: [accountKeys.applications(), accountKeys.devices()],
+            onSuccess: (_, { name }) =>
+                toast.add({
+                    title: t("endApplicationSessionSuccess", { name }),
+                    type: "success",
+                }),
+            onError: error => toastApiError(t, "endApplicationSessionError", error),
+        },
+    );
+
     return (
         <Page title={t("application")} description={t("applicationsIntroMessage")}>
             <div
@@ -71,16 +91,19 @@ export const Applications = () => {
                             <TableHead>{t("name")}</TableHead>
                             <TableHead>{t("applicationType")}</TableHead>
                             <TableHead>{t("status")}</TableHead>
+                            <TableHead>
+                                <span className="sr-only">{t("endApplicationSession")}</span>
+                            </TableHead>
                         </TableRow>
                     </TableHeader>
                     {applications === undefined && (
                         <TableBody>
-                            <TableLoadingRow colSpan={4} />
+                            <TableLoadingRow colSpan={5} />
                         </TableBody>
                     )}
                     {applications?.length === 0 && (
                         <TableBody>
-                            <TableEmptyRow colSpan={4}>
+                            <TableEmptyRow colSpan={5}>
                                 {t("noApplications", { defaultValue: "No applications" })}
                             </TableEmptyRow>
                         </TableBody>
@@ -88,6 +111,8 @@ export const Applications = () => {
                     {applications?.map(application => {
                         const name = label(t, application.clientName || application.clientId);
                         const contentId = `content-${application.clientId}`;
+                        // An application with offline access keeps a session even when it isn't open.
+                        const isInUse = application.inUse || application.offlineAccess;
 
                         return (
                             <TableBody key={application.clientId} data-testid="applications-list-item">
@@ -133,9 +158,27 @@ export const Applications = () => {
                                         {application.offlineAccess ? `, ${t("offlineAccess")}` : ""}
                                     </TableCell>
                                     <TableCell>
-                                        <Badge variant={application.inUse ? "secondary" : "outline"}>
-                                            {application.inUse ? t("inUse") : t("notInUse")}
+                                        <Badge variant={isInUse ? "secondary" : "outline"}>
+                                            {isInUse ? t("inUse") : t("notInUse")}
                                         </Badge>
+                                    </TableCell>
+                                    <TableCell className="text-end">
+                                        {isInUse && application.clientId !== context.environment.clientId && (
+                                            <ConfirmDialog
+                                                trigger={<Button variant="outline" size="sm" />}
+                                                label={t("endApplicationSession")}
+                                                title={t("endApplicationSession")}
+                                                description={t("endApplicationSessionMessage", {
+                                                    name,
+                                                })}
+                                                confirmLabel={t("confirm")}
+                                                cancelLabel={t("cancel")}
+                                                destructive
+                                                onConfirm={() =>
+                                                    endSession.mutate({ clientId: application.clientId, name })
+                                                }
+                                            />
+                                        )}
                                     </TableCell>
                                 </TableRow>
                                 <TableRow
@@ -143,7 +186,7 @@ export const Applications = () => {
                                     hidden={!openIds.has(application.clientId)}
                                     className="hover:bg-transparent"
                                 >
-                                    <TableCell colSpan={4} className="bg-muted/20 p-0 whitespace-normal">
+                                    <TableCell colSpan={5} className="bg-muted/20 p-0 whitespace-normal">
                                         <div className="flex flex-col gap-4 px-4 py-4 sm:ps-14">
                                             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                                                 <Detail term={t("client")}>{application.clientId}</Detail>

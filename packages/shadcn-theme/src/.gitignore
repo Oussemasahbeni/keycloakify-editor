@@ -42,6 +42,8 @@
 # login/mocks/getKcContextMock.ts
 # login/pages/PageIndex.tsx
 # shared/keycloak-ui-shared/main.ts
+# shared/SessionExpirationWarningOverlay/SessionExpirationWarningOverlay.tsx
+# shared/SessionExpiredPage/SessionExpiredPage.tsx
 # account/components/datalist/EmptyRow.tsx
 # account/components/page/Page.tsx
 # login/components/Template/index.ts
@@ -204,9 +206,13 @@
 
 # === @keycloakify/login-ui v250004.8.2 ===
 
-# === @keycloakify/keycloak-ui-shared v260700.0.3 ===
+# === @keycloakify/keycloak-ui-shared v260804.0.3 ===
 /shared/SessionExpirationWarningOverlay.tsx
 /shared/keycloak-ui-shared/index.ts
+/shared/SessionExpirationWarningOverlay/index.ts
+/shared/SessionExpirationWarningOverlay/locales.ts
+/shared/SessionExpiredPage/index.ts
+/shared/SessionExpiredPage/locales.ts
 /shared/keycloak-ui-shared/context/environment.ts
 /shared/keycloak-ui-shared/context/HelpContext.tsx
 /shared/keycloak-ui-shared/user-profile/utils.ts
@@ -221,7 +227,7 @@
 /shared/keycloak-ui-shared/utils/useStorageItem.ts
 /shared/keycloak-ui-shared/utils/useStoredState.ts
 
-# === @keycloakify/keycloak-account-ui v260700.0.4 ===
+# === @keycloakify/keycloak-account-ui v260804.0.0 ===
 /account/api.ts
 /account/colorScheme.ts
 /account/environment.ts
@@ -260,6 +266,7 @@
 /account/i18n/messages_ja.properties
 /account/i18n/messages_ka.properties
 /account/i18n/messages_kk.properties
+/account/i18n/messages_ko.properties
 /account/i18n/messages_ky.properties
 /account/i18n/messages_lt.properties
 /account/i18n/messages_lv.properties
@@ -279,6 +286,7 @@
 /account/i18n/messages_vi.properties
 /account/i18n/messages_zh_Hans.properties
 /account/i18n/messages_zh_Hant.properties
+/account/session-expired/SessionExpired.tsx
 /account/utils/formatDate.ts
 /account/utils/joinPath.ts
 /account/assets/passkeys/1password-dark.svg

@@ -8,7 +8,7 @@
  */
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useReducer } from "react";
+import { lazy, useEffect, useReducer } from "react";
 
 import "./index.css";
 
@@ -22,6 +22,23 @@ import { environment } from "./environment";
 import { i18n } from "./i18n/i18n";
 import { getKcContext } from "./KcContext";
 import { Root } from "./root/Root";
+
+const SessionExpired = lazy(() => import("./session-expired/SessionExpired"));
+
+// Not one of the routes of <Root />: it must be accessible when the user is logged out.
+const sessionExpiredPathname = `${new URL(environment.baseUrl).pathname}session-expired`;
+
+/** Called at the time of the automatic logout: `location.href` is the page the user was on. */
+function getSessionExpiredUrl() {
+    const url = new URL(sessionExpiredPathname, location.href);
+
+    url.search = new URLSearchParams({
+        returnToUrl: location.href,
+        language: i18n.language,
+    }).toString();
+
+    return url.href;
+}
 
 document.title = "Account Management";
 
@@ -63,12 +80,23 @@ export default function KcAccountUi() {
         return null;
     }
 
+    if (location.pathname === sessionExpiredPathname) {
+        return (
+            <ColorSchemeProvider kcContext={kcContext}>
+                <SessionExpired />
+            </ColorSchemeProvider>
+        );
+    }
+
     return (
         <ColorSchemeProvider kcContext={kcContext}>
             <QueryClientProvider client={queryClient}>
                 <KeycloakProvider environment={environment}>
                     <Root />
-                    <SessionExpirationWarningOverlay warnUserSecondsBeforeAutoLogout={45} />
+                    <SessionExpirationWarningOverlay
+                        warnUserSecondsBeforeAutoLogout={45}
+                        autoLogout_returnToUrl={getSessionExpiredUrl}
+                    />
                     <Toaster />
                 </KeycloakProvider>
             </QueryClientProvider>
