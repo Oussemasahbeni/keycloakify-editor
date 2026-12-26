@@ -59,7 +59,7 @@
         "@keycloakify/keycloak-ui-shared": "~260804.0.3",
         "@keycloakify/login-ui": "~250004.8.2",
         "@patternfly/patternfly": "^5.4.2",
-        "@patternfly/react-core": "^5.4.14",
+        "@patternfly/react-core": "^6.7.0",
         "@patternfly/react-icons": "^5.4.2",
         "@patternfly/react-styles": "^5.4.1",
         "@patternfly/react-table": "^5.4.16",
