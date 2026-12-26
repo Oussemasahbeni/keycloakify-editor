@@ -16,7 +16,7 @@ import { toast } from "#/components/ui/toast";
 import { type AccountEnvironment } from "..";
 import { ErrorPage, type KeycloakContext, useEnvironment } from "../../shared/keycloak-ui-shared";
 import { useContent } from "../api/queries";
-import { routes } from "../routes";
+import { ContentRoute, routes } from "../routes";
 import { Header } from "./Header";
 import { type MenuItem, PageNav } from "./PageNav";
 
@@ -32,6 +32,12 @@ function mapRoutes(context: KeycloakContext<AccountEnvironment>, content: MenuIt
 
             // Do not add route disabled via feature flags
             if (item.isVisible && !context.environment.features[item.isVisible]) {
+                return null;
+            }
+
+            // Custom content is rendered by ContentRoute: an exact route here would shadow it
+            // with an element that cannot be resolved from the built-in routes.
+            if ("modulePath" in item && item.modulePath) {
                 return null;
             }
 
@@ -51,7 +57,7 @@ function CatchAllRedirect() {
         toast.add({ title: t("pageNotFound"), type: "warning" });
     }, [t]);
 
-    return <Navigate to="." replace />;
+    return <Navigate to=".." replace />;
 }
 
 function PageSpinner() {
@@ -89,7 +95,7 @@ export const Root = () => {
                     path: decodeURIComponent(new URL(context.environment.baseUrl).pathname),
                     element: <Layout />,
                     errorElement: <ErrorPage />,
-                    children: [...mapRoutes(context, menu), { path: "*", element: <CatchAllRedirect /> }],
+                    children: [...mapRoutes(context, menu), ContentRoute, { path: "*", element: <CatchAllRedirect /> }],
                 },
             ],
         [menu, context],

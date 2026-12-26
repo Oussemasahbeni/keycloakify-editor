@@ -23,7 +23,10 @@ function findComponent(content: MenuItem[], componentId: string): string | undef
             return item.modulePath;
         }
         if ("children" in item) {
-            return findComponent(item.children, componentId);
+            const modulePath = findComponent(item.children, componentId);
+            if (modulePath) {
+                return modulePath;
+            }
         }
     }
     return undefined;
@@ -36,7 +39,7 @@ export const ContentComponent = () => {
 
     const modulePath = useMemo(() => findComponent(content || [], componentId ?? ""), [content, componentId]);
 
-    return modulePath && <Component modulePath={modulePath} />;
+    return modulePath && <Component key={modulePath} modulePath={modulePath} />;
 };
 
 type ComponentProps = {

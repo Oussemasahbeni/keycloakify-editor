@@ -380,14 +380,14 @@ importers:
         specifier: ^5.2.9
         version: 5.2.9
       '@keycloak/keycloak-admin-client':
-        specifier: 26.7.0
-        version: 26.7.0
+        specifier: 26.8.4
+        version: 26.8.4
       '@keycloakify/keycloak-account-ui':
-        specifier: ~260700.0.4
-        version: 260700.0.4(26ba6215d61718f2add02e38af9961cf)
+        specifier: ~260804.0.0
+        version: 260804.0.0(@keycloakify/keycloak-ui-shared@260804.0.3(d8cc059ff680fd8ea8df1f415bea9f07))(@patternfly/patternfly@5.4.2)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next-fetch-backend@7.0.0)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react-router-dom@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)
       '@keycloakify/keycloak-ui-shared':
-        specifier: ~260700.0.3
-        version: 260700.0.3(@keycloak/keycloak-admin-client@26.7.0)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-styles@5.4.1)(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(oidc-spa@10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6))(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react@19.2.6)
+        specifier: ~260804.0.3
+        version: 260804.0.3(d8cc059ff680fd8ea8df1f415bea9f07)
       '@keycloakify/login-ui':
         specifier: ~250004.8.2
         version: 250004.8.2(tsafe@1.8.12)
@@ -431,8 +431,8 @@ importers:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       keycloakify:
-        specifier: ^11.16.7
-        version: 11.16.7
+        specifier: ^11.16.8
+        version: 11.16.8
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
@@ -440,8 +440,8 @@ importers:
         specifier: ^1.16.0
         version: 1.16.0(react@19.2.6)
       oidc-spa:
-        specifier: ~10.2.17
-        version: 10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6)
+        specifier: 11.0.0-rc.26
+        version: 11.0.0-rc.26(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react-router@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)
       react:
         specifier: 'catalog:'
         version: 19.2.6
@@ -458,8 +458,8 @@ importers:
         specifier: ^5.6.0
         version: 5.6.0(react@19.2.6)
       react-router-dom:
-        specifier: ^6.30.4
-        version: 6.30.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^7.18.2
+        version: 7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       rfc4648:
         specifier: ^1.5.4
         version: 1.5.4
@@ -2004,14 +2004,14 @@ packages:
     peerDependencies:
       jsx-email: ^3.0.0
 
-  '@keycloak/keycloak-admin-client@26.7.0':
-    resolution: {integrity: sha512-QEsX19sFCvknBzV2zelEkZ7waglCqzayY1zDtoRQinHuUiAe2f7q+xXT6R8XNukn+rShB41TOlG4QR2Bt6hxhw==}
+  '@keycloak/keycloak-admin-client@26.8.4':
+    resolution: {integrity: sha512-tECyUHJYGCC4erbRC1ilWyPV4bXDriUMF/yaMM3b8OBuupE2wKXxmgTFvyQiQGtcG3VubXo+rekHRHgjzwLDeg==}
     engines: {node: '>=18'}
 
-  '@keycloakify/keycloak-account-ui@260700.0.4':
-    resolution: {integrity: sha512-VVsc9fFYsZ5bMIz7RD7NV8T2rjTFPU5tFfqb/7bBkoJOnRxQ6ziqRBvf+gFLJ+wC4CWaz3ppIxcszlroOK3hiA==}
+  '@keycloakify/keycloak-account-ui@260804.0.0':
+    resolution: {integrity: sha512-wkfwcGoC58tkT4nyzhjvMuK3baFXVXSymuYClBZAqOlTN6rhoma9RzTvihOGv8qknN0y8ynhcSlPPZWWn9rXgQ==}
     peerDependencies:
-      '@keycloakify/keycloak-ui-shared': ~260700.0.3
+      '@keycloakify/keycloak-ui-shared': ~260804.0.3
       '@patternfly/patternfly': ^5.4.2
       '@patternfly/react-core': ^5.4.14
       '@patternfly/react-icons': ^5.4.2
@@ -2024,12 +2024,12 @@ packages:
       react: ^18.3.1
       react-hook-form: ^7.70.0
       react-i18next: ^16.5.1
-      react-router-dom: ^6.30.4
+      react-router-dom: ^7.18.2
 
-  '@keycloakify/keycloak-ui-shared@260700.0.3':
-    resolution: {integrity: sha512-hUEk5hPbhRmNj7vrEu1CepJ/1n1WTnvpZchX24ynkpj4nSTJNq3YGooLoOsKOJSZpA6RY0Dg2jsMX0o2qC7XdQ==}
+  '@keycloakify/keycloak-ui-shared@260804.0.3':
+    resolution: {integrity: sha512-JZcOjK6ZDbopyvxTmF531RQucFat3R704LZ0KjzLLxZoRgqSNTB7oWXxrUzToYhLSBUiK0wqQ+8WxTSjymSj5A==}
     peerDependencies:
-      '@keycloak/keycloak-admin-client': 26.7.0
+      '@keycloak/keycloak-admin-client': 26.8.4
       '@patternfly/react-core': ^5.4.14
       '@patternfly/react-icons': ^5.4.2
       '@patternfly/react-styles': ^5.4.1
@@ -2038,7 +2038,7 @@ packages:
       '@types/react': ^18.3.18
       i18next: ^25.7.3
       lodash-es: ^4.18.1
-      oidc-spa: ~10.2.17
+      oidc-spa: 11.0.0-rc.26
       react: ^18.3.1
       react-hook-form: 7.70.0
       react-i18next: ^16.5.1
@@ -3620,10 +3620,6 @@ packages:
 
   '@radix-ui/rect@1.1.1':
     resolution: {integrity: sha512-HPwpGIzkl28mWyZqG52jiqDJ12waP11Pa1lGoiyUkIEuMLBP0oeK/C89esbXrxsky5we7dfd8U58nm0SgAWpVw==}
-
-  '@remix-run/router@1.23.4':
-    resolution: {integrity: sha512-q7j5geK7xs3UJSdm9/iytUNclBnLmYx1EnSeCFXHPeutdqgIMeFeHtUZgS3EhlKxdBEAu8OwtJCwmLrEzpSs7Q==}
-    engines: {node: '>=14.0.0'}
 
   '@rolldown/binding-android-arm64@1.0.0-rc.17':
     resolution: {integrity: sha512-s70pVGhw4zqGeFnXWvAzJDlvxhlRollagdCCKRgOsgUOH3N1l0LIxf83AtGzmb5SiVM4Hjl5HyarMRfdfj3DaQ==}
@@ -6462,8 +6458,8 @@ packages:
       react:
         optional: true
 
-  keycloakify@11.16.7:
-    resolution: {integrity: sha512-FUyVAHDb/Rm8i1q4qC1reArvDJpJGTpLrmogdiOtO5vrRuuvWeONhiMGmjKiGpG0XMAc8dtuBRnKnDUvd/edzg==}
+  keycloakify@11.16.8:
+    resolution: {integrity: sha512-iMlUNoDi+0LjPEEBQsWZXahLsKFpw5iD3vJP+oeHTJ5MpPv8NN7jMzbbj16YMLRBgCQOOCWvRnjxs/qwRdT1Sw==}
     hasBin: true
 
   keyv@4.5.4:
@@ -6900,38 +6896,6 @@ packages:
   ohash@2.0.11:
     resolution: {integrity: sha512-RdR9FQrFwNBNXAr4GixM8YaRZRJ5PUWbKYbE5eOsrwAjJW0q2REGcf79oYPsLyskQCZG1PLN+S/K1V00joZAoQ==}
 
-  oidc-spa@10.2.17:
-    resolution: {integrity: sha512-65GVRazujz7tBm4dmEDCN/JEHl2BpvKWhSER+Q9xtc+euiJEZKc4HudNbbkIh+6q6Ckqfz09BDDNLh0+tWtXUw==}
-    peerDependencies:
-      '@angular/common': '*'
-      '@angular/core': '*'
-      '@angular/router': '*'
-      '@nuxt/kit': '*'
-      '@tanstack/react-router': '*'
-      '@tanstack/react-start': ^1.168.60
-      '@types/react': '*'
-      react: '*'
-      rxjs: '*'
-    peerDependenciesMeta:
-      '@angular/common':
-        optional: true
-      '@angular/core':
-        optional: true
-      '@angular/router':
-        optional: true
-      '@nuxt/kit':
-        optional: true
-      '@tanstack/react-router':
-        optional: true
-      '@tanstack/react-start':
-        optional: true
-      '@types/react':
-        optional: true
-      react:
-        optional: true
-      rxjs:
-        optional: true
-
   oidc-spa@10.3.0-rc.4:
     resolution: {integrity: sha512-3Fr6okMs+IpqUHc2y9Zw0vHkc+ts5DwAidvmdiSk3mm+22xk4tBEwiwrTLPwnD7SHn9O/VHQaPrXUCrr4piixg==}
     peerDependencies:
@@ -6962,6 +6926,47 @@ packages:
       react:
         optional: true
       rxjs:
+        optional: true
+
+  oidc-spa@11.0.0-rc.26:
+    resolution: {integrity: sha512-kBiUUpssUUDn/XJUgXLaOXppFRb+U1KiNntQzGy2/WQXL/dgxdia/+mdNV3laiwNsiK9zkknjPBTxduNllyt9A==}
+    peerDependencies:
+      '@angular/common': '*'
+      '@angular/core': '*'
+      '@angular/router': '*'
+      '@nuxt/kit': '*'
+      '@tanstack/react-router': '*'
+      '@tanstack/react-start': ^1.168.60
+      '@types/react': '*'
+      next: '>=16.3.0'
+      react: '*'
+      react-router: '*'
+      rxjs: '*'
+      vue: ^3.5.0
+    peerDependenciesMeta:
+      '@angular/common':
+        optional: true
+      '@angular/core':
+        optional: true
+      '@angular/router':
+        optional: true
+      '@nuxt/kit':
+        optional: true
+      '@tanstack/react-router':
+        optional: true
+      '@tanstack/react-start':
+        optional: true
+      '@types/react':
+        optional: true
+      next:
+        optional: true
+      react:
+        optional: true
+      react-router:
+        optional: true
+      rxjs:
+        optional: true
+      vue:
         optional: true
 
   on-finished@2.4.1:
@@ -7345,13 +7350,6 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  react-router-dom@6.30.6:
-    resolution: {integrity: sha512-0RHKZz7wwffvkU+2MFVT2NnjK44ssLEV+m0CAJaS2Ksmorrwj7WxH00jO0SOCW26/tINUnJHToXblDs33I38YQ==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      react: '>=16.8'
-      react-dom: '>=16.8'
-
   react-router-dom@7.12.0:
     resolution: {integrity: sha512-pfO9fiBcpEfX4Tx+iTYKDtPbrSLLCbwJ5EqP+SPYQu1VYCXdy79GSj0wttR0U4cikVdlImZuEZ/9ZNCgoaxwBA==}
     engines: {node: '>=20.0.0'}
@@ -7359,11 +7357,12 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  react-router@6.30.6:
-    resolution: {integrity: sha512-5HfK7k5im7LTOB0EqCQmfvy4C13G92Ssj1VTmouTK3AJvyjKTnFuCV0vcMAD/JS+JC4DvDIBRrlAeJIFjh5VWg==}
-    engines: {node: '>=14.0.0'}
+  react-router-dom@7.18.8:
+    resolution: {integrity: sha512-tBoMzcF25ShzymD2MtGwU7DZ08PXebgwGbHXS2VZS13Y0Ghm0K0cKxire4/WFaPxcZlpNFJNpa4byabt6l1sAQ==}
+    engines: {node: '>=20.0.0'}
     peerDependencies:
-      react: '>=16.8'
+      react: '>=18'
+      react-dom: '>=18'
 
   react-router@7.12.0:
     resolution: {integrity: sha512-kTPDYPFzDVGIIGNLS5VJykK0HfHLY5MF3b+xj0/tTyNYL1gF1qs7u67Z9jEhQk2sQ98SUaHxlG31g1JtF7IfVw==}
@@ -7372,6 +7371,19 @@ packages:
       react: '>=18'
       react-dom: '>=18'
     peerDependenciesMeta:
+      react-dom:
+        optional: true
+
+  react-router@7.18.8:
+    resolution: {integrity: sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@types/react': '>=18'
+      react: '>=18'
+      react-dom: '>=18'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
       react-dom:
         optional: true
 
@@ -9672,7 +9684,7 @@ snapshots:
       jsx-email: 3.2.1(@jsx-email/plugin-inline@2.0.0)(@jsx-email/plugin-minify@2.0.0)(@jsx-email/plugin-pretty@2.0.0)(@types/node@25.9.1)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(canispam@1.0.0(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.9.9)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)(tsx@4.22.3)(typescript@7.0.2)(use-sync-external-store@1.6.0(react@19.2.6))
       pretty: 2.0.0
 
-  '@keycloak/keycloak-admin-client@26.7.0':
+  '@keycloak/keycloak-admin-client@26.8.4':
     dependencies:
       '@microsoft/kiota-abstractions': 1.0.0-preview.103
       '@microsoft/kiota-http-fetchlibrary': 1.0.0-preview.103
@@ -9683,9 +9695,9 @@ snapshots:
       camelize-ts: 3.0.0
       url-template: 3.1.1
 
-  '@keycloakify/keycloak-account-ui@260700.0.4(26ba6215d61718f2add02e38af9961cf)':
+  '@keycloakify/keycloak-account-ui@260804.0.0(@keycloakify/keycloak-ui-shared@260804.0.3(d8cc059ff680fd8ea8df1f415bea9f07))(@patternfly/patternfly@5.4.2)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next-fetch-backend@7.0.0)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react-router-dom@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)':
     dependencies:
-      '@keycloakify/keycloak-ui-shared': 260700.0.3(@keycloak/keycloak-admin-client@26.7.0)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-styles@5.4.1)(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(oidc-spa@10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6))(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react@19.2.6)
+      '@keycloakify/keycloak-ui-shared': 260804.0.3(d8cc059ff680fd8ea8df1f415bea9f07)
       '@patternfly/patternfly': 5.4.2
       '@patternfly/react-core': 5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@patternfly/react-icons': 5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -9698,12 +9710,12 @@ snapshots:
       react: 19.2.6
       react-hook-form: 7.85.0(react@19.2.6)
       react-i18next: 16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2)
-      react-router-dom: 6.30.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react-router-dom: 7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       tsafe: 1.8.12
 
-  '@keycloakify/keycloak-ui-shared@260700.0.3(@keycloak/keycloak-admin-client@26.7.0)(@patternfly/react-core@5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-icons@5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@patternfly/react-styles@5.4.1)(@patternfly/react-table@5.4.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/lodash-es@4.17.12)(@types/react@19.2.15)(i18next@25.10.10(typescript@7.0.2))(lodash-es@4.18.1)(oidc-spa@10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6))(react-hook-form@7.85.0(react@19.2.6))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(react@19.2.6)':
+  '@keycloakify/keycloak-ui-shared@260804.0.3(d8cc059ff680fd8ea8df1f415bea9f07)':
     dependencies:
-      '@keycloak/keycloak-admin-client': 26.7.0
+      '@keycloak/keycloak-admin-client': 26.8.4
       '@patternfly/react-core': 5.4.14(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@patternfly/react-icons': 5.4.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@patternfly/react-styles': 5.4.1
@@ -9712,7 +9724,7 @@ snapshots:
       '@types/react': 19.2.15
       i18next: 25.10.10(typescript@7.0.2)
       lodash-es: 4.18.1
-      oidc-spa: 10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6)
+      oidc-spa: 11.0.0-rc.26(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react-router@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)
       react: 19.2.6
       react-hook-form: 7.85.0(react@19.2.6)
       react-i18next: 16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2)
@@ -10827,8 +10839,6 @@ snapshots:
       '@types/react-dom': 19.2.3(@types/react@19.2.15)
 
   '@radix-ui/rect@1.1.1': {}
-
-  '@remix-run/router@1.23.4': {}
 
   '@rolldown/binding-android-arm64@1.0.0-rc.17':
     optional: true
@@ -13892,7 +13902,7 @@ snapshots:
       jsx-email: 3.2.1(@jsx-email/plugin-inline@2.0.0)(@jsx-email/plugin-minify@2.0.0)(@jsx-email/plugin-pretty@2.0.0)(@types/node@25.9.1)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(canispam@1.0.0(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.9.9)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)(tsx@4.22.3)(typescript@7.0.2)(use-sync-external-store@1.6.0(react@19.2.6))
       react: 19.2.6
 
-  keycloakify@11.16.7:
+  keycloakify@11.16.8:
     dependencies:
       tsafe: 1.8.12
 
@@ -14257,19 +14267,20 @@ snapshots:
 
   ohash@2.0.11: {}
 
-  oidc-spa@10.2.17(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6):
-    optionalDependencies:
-      '@tanstack/react-router': 1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@tanstack/react-start': 1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3))
-      '@types/react': 19.2.15
-      react: 19.2.6
-
   oidc-spa@10.3.0-rc.4(@tanstack/react-router@1.170.41(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.16))(esbuild@0.28.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@22.19.19)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react@19.2.6):
     optionalDependencies:
       '@tanstack/react-router': 1.170.41(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@tanstack/react-start': 1.168.60(crossws@0.4.6(srvx@0.11.16))(esbuild@0.28.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@22.19.19)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.3))
       '@types/react': 19.2.15
       react: 19.2.6
+
+  oidc-spa@11.0.0-rc.26(@tanstack/react-router@1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@tanstack/react-start@1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3)))(@types/react@19.2.15)(react-router@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6):
+    optionalDependencies:
+      '@tanstack/react-router': 1.170.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@tanstack/react-start': 1.168.60(crossws@0.4.6(srvx@0.11.22))(esbuild@0.25.12)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rolldown@1.1.3)(supports-color@7.2.0)(vite@8.1.0(@types/node@25.9.1)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.22.3))
+      '@types/react': 19.2.15
+      react: 19.2.6
+      react-router: 7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
 
   on-finished@2.4.1:
     dependencies:
@@ -14783,23 +14794,19 @@ snapshots:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
 
-  react-router-dom@6.30.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
-    dependencies:
-      '@remix-run/router': 1.23.4
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-router: 6.30.6(react@19.2.6)
-
   react-router-dom@7.12.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
       react-router: 7.12.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
 
-  react-router@6.30.6(react@19.2.6):
+  react-router-dom@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
-      '@remix-run/router': 1.23.4
       react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+    transitivePeerDependencies:
+      - '@types/react'
 
   react-router@7.12.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
@@ -14807,6 +14814,15 @@ snapshots:
       react: 19.2.6
       set-cookie-parser: 2.7.2
     optionalDependencies:
+      react-dom: 19.2.6(react@19.2.6)
+
+  react-router@7.18.8(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      cookie: 1.1.1
+      react: 19.2.6
+      set-cookie-parser: 2.7.2
+    optionalDependencies:
+      '@types/react': 19.2.15
       react-dom: 19.2.6(react@19.2.6)
 
   react-style-singleton@2.2.3(@types/react@19.2.15)(react@19.2.6):

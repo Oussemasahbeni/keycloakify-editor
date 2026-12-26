@@ -21,8 +21,9 @@ If you set these in your Keycloak deployment (environment variables or `theme.pr
 
 #### Minimum versions
 
-- `keycloakify` **11.16.7** or later. The login theme's parent is now `base`, which is required for Keycloak 27.
+- `keycloakify` **11.16.8** or later. The login theme's parent is now `base`, which is required for Keycloak 27. 11.16.8 also stops the login page from revealing whether an account exists.
 - `@keycloakify/login-ui` **~250004.8.2**.
+- **JAR only:** the account console theme supports Keycloak **26.5 to 26.8**. On older servers, keep Keycloak's own account theme. "End application session" needs 26.8, and the Verifiable Credentials page needs 26.7.
 
 #### For npm extension users (`keycloakify sync-extensions`)
 
@@ -74,6 +75,7 @@ The saved preference moved from the `kc-color-scheme` localStorage key (`true`/`
 - **Color scheme:** a three-way light / dark / system choice that follows the OS live, a `?color-scheme=` URL parameter (kept for the rest of the login flow in that tab), and a `window.colorSchemeApi` shared by the login and account themes. The realm's _Dark Mode = off_ setting forces light mode.
 - **Browser toolbar color:** `<meta name="theme-color">` now follows the color scheme and the base palette.
 - **JAR only:** an account console theme and an email theme (`SHADCN_EMAIL_PRIMARY_COLOR`, `SHADCN_EMAIL_FOREGROUND_COLOR`, `SHADCN_EMAIL_LOGO_URL`). These aren't part of the npm extension.
+- **Account console (JAR only), synced with Keycloak 26.8.4:** end the sessions of an application from the Applications page, a translated warning before the automatic logout, and a "Your session has expired" page that brings users back to where they were. Tokens are bound to the browser with DPoP when the server supports it.
 
 ### Fixed
 

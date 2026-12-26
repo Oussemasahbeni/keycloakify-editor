@@ -1,14 +1,11 @@
-import type { KcContextLike } from "@keycloakify/keycloak-account-ui";
-
 import { KC_ENV_DEFAULTS } from "../../kc-env";
 import { themeNames } from "../../kc.gen";
 import type { KcContext } from "../KcContext";
 
-/** The Keycloak ≥ 25 variant, so `serverBaseUrl` and friends are known to exist. */
-export type AccountPreviewKcContext = KcContext & KcContextLike.Keycloak25AndUp;
+export type AccountPreviewKcContext = KcContext;
 
 export type AccountFeatureFlags = {
-    identityFederationEnabled: boolean;
+    isLinkedAccountsEnabled: boolean;
     userManagedAccessAllowed: boolean;
     isAuthorizationEnabled: boolean;
     deleteAccountAllowed: boolean;
@@ -29,7 +26,7 @@ export type AccountFeatureFlags = {
  * its side navigation; everything on shows every page.
  */
 export const defaultAccountFeatureFlags: AccountFeatureFlags = {
-    identityFederationEnabled: true,
+    isLinkedAccountsEnabled: true,
     userManagedAccessAllowed: true,
     isAuthorizationEnabled: true,
     deleteAccountAllowed: true,
@@ -57,7 +54,7 @@ export type AccountKcContextParams = {
 
 /**
  * The configuration Keycloak would have embedded in the account console page
- * (Keycloak ≥ 25 shape). The console is served by the editor here, so the
+ * (Keycloak 26.5 to 26.8 shape). The console is served by the editor here, so the
  * editor writes it instead: the server, realm and client come from its own
  * login; the mount point is this document's own URL.
  *
@@ -80,7 +77,6 @@ export function createAccountKcContext(params: AccountKcContextParams): AccountP
             registrationEmailAsUsername: flags.registrationEmailAsUsername,
             editUsernameAllowed: flags.editUsernameAllowed,
             isInternationalizationEnabled: flags.isInternationalizationEnabled,
-            identityFederationEnabled: flags.identityFederationEnabled,
             userManagedAccessAllowed: flags.userManagedAccessAllowed,
         },
         serverBaseUrl,
@@ -99,6 +95,7 @@ export function createAccountKcContext(params: AccountKcContextParams): AccountP
         },
         locale,
         isAuthorizationEnabled: flags.isAuthorizationEnabled,
+        isLinkedAccountsEnabled: flags.isLinkedAccountsEnabled,
         deleteAccountAllowed: flags.deleteAccountAllowed,
         updateEmailFeatureEnabled: flags.updateEmailFeatureEnabled,
         updateEmailActionEnabled: flags.updateEmailActionEnabled,

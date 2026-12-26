@@ -49,7 +49,12 @@ export const DeviceActivity = () => {
     const { data: devices, refetch } = useDevices(moveCurrentToTop);
 
     const signOutAll = async () => {
-        await deleteSession(context);
+        try {
+            await deleteSession(context);
+        } catch (error) {
+            toastApiError(t, "errorSignOutMessage", error);
+            return;
+        }
         await context.keycloak.logout();
     };
 
