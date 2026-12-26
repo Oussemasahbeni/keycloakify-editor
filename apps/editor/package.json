@@ -30,7 +30,7 @@
     "dependencies": {
         "@aws-sdk/client-s3": "^3.1148.0",
         "@aws-sdk/s3-request-presigner": "^3.1148.0",
-        "@base-ui/react": "^1.9.0",
+        "@base-ui/react": "^1.10.0",
         "@fontsource-variable/geist": "^5.2.9",
         "@fontsource-variable/geist-mono": "^5.3.0",
         "@keycloakify-editor/shadcn-theme": "workspace:*",
